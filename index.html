@@ -338,6 +338,19 @@ footer{max-width:1180px;margin:6px auto 30px;padding:0 18px}
   .layout{grid-template-columns:1fr;padding:0}
   .panel{box-shadow:none;border:none}
 }
+
+/* plush therapy */
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.word-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.word-card .wp{font-size:15px;line-height:1.7}
+.phrase-stage{border:2px solid var(--teal);border-radius:14px;background:#fbfdfc;padding:20px 16px;text-align:center}
+.phrase-big{font-size:clamp(19px,4.6vw,26px);line-height:1.8;font-weight:700;color:var(--ink)}
+.breath-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 2px}
+.breath-circle{width:118px;height:118px;border-radius:50%;border:3px solid var(--teal);background:radial-gradient(circle at 35% 30%,#eaf6f0,#cfe8da);display:flex;align-items:center;justify-content:center}
+.breath-circle span{font-size:26px}
+.breath-cue{font-weight:700;color:var(--teal-d)}
+.check-row{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+.check-row input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal)}
 </style>
 </head>
 <body>
@@ -388,7 +401,8 @@ const TABS=[
 {label:'感情日記',en:'EMOTION DIARY',purpose:'出来事・感情・自動思考・対処を分けて記録し、反復パターンを見つけます。',time:'約5分'},
 {label:'ケース概念化',en:'CASE FORMULATION',purpose:'反復パターン・欲求・対処・強みを一枚に整理し、目標を立てます。',time:'約10分'},
 {label:'経過分析',en:'RESULTS & TRENDS',purpose:'記録したチェックの平均値・領域別平均・経時変化を確認します。臨床的な基準値はありません。',time:'確認用'},
-{label:'記録管理',en:'RECORDS',purpose:'保存した記録の確認・書き出し・読み込み・削除を行います。',time:'管理用'}
+{label:'記録管理',en:'RECORDS',purpose:'保存した記録の確認・書き出し・読み込み・削除を行います。',time:'管理用'},
+{label:'ぬいぐるみ療法',en:'PLUSH THERAPY',purpose:'ぬいぐるみを実際に抱っこしながら、励ましや「言ってほしかった言葉」を自分に声に出してかける練習をします。言葉ライブラリ・呼吸ガイド・セッション記録つきです。',time:'約5分'}
 ];
 const TECH_PURPOSE={
 '認知的再構成':'自動思考を事実と分けて、均衡の取れた考えを作ります。',
@@ -422,6 +436,7 @@ if(!Array.isArray(d.v2history))d.v2history=[];
 if(!Array.isArray(d.entries))d.entries=[];
 if(!d.drafts||typeof d.drafts!=='object')d.drafts={};
 if(!d.ui||typeof d.ui!=='object')d.ui={};
+if(!Array.isArray(d.mywords))d.mywords=[];
 function save(){
 try{localStorage.setItem('schemaLab',JSON.stringify(d));setSaveStatus();return true}
 catch(e){toast('保存できませんでした。ブラウザの空き容量を確認してください。');return false}
@@ -650,6 +665,7 @@ else if(i===5)renderWork(panel,'感情日記',['観察できる出来事','感�
 else if(i===6)renderWork(panel,'ケース概念化',['現在困っている反復パターン','形成背景の仮説（記憶を掘り起こす必要はありません）','中核的感情欲求','スキーマと誘発状況','モードの移り変わり','対処行動と維持要因','保護要因・強み・支援者','具体的な目標と見直し日']);
 else if(i===7)renderResults(panel,opts);
 else if(i===8)renderRecords(panel,opts);
+else if(i===9)renderPlush(panel,opts);
 if(!opts.keepScroll)window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
 const h=document.querySelector('#pageTitle');
 if(h&&!opts.noFocus)h.focus({preventScroll:true});
@@ -684,6 +700,16 @@ const steps=E('div','grid3');
 ['STEP 3 / 比べる','経過分析で、記録ごとの変化を比べます。数値は診断ではなく、自己観察の手がかりです。']
 ].forEach(s=>{const c=E('div','mini-card');c.append(E('div','k mono',s[0]),E('p','',s[1]));steps.append(c)});
 panel.append(steps);
+
+panel.append(E('h3','sec','ぬいぐるみ療法コーナー'));
+const plushPromo=E('div','callout teal');
+const pp=E('p');
+pp.append(E('b','','抱っこして、言葉をかける練習：'),document.createTextNode('ぬいぐるみ（なければクッションや毛布でも）を実際に抱っこしながら、励ましや「言ってほしかった言葉」を自分に声に出してかけます。言葉ライブラリと呼吸ガイド、セッション記録つきです。これまでのセッション記録は '+d.entries.filter(e=>e.type==='ぬいぐるみ抱っこ').length+' 件です。'));
+plushPromo.append(pp);
+const prow=E('div','btnrow');
+prow.append(B('ぬいぐるみ療法コーナーを開く','btn primary',()=>page(9)));
+plushPromo.append(prow);
+panel.append(plushPromo);
 
 panel.append(E('h3','sec','基本の考え方'));
 const basics=E('div','grid3');
@@ -1215,6 +1241,248 @@ function renderTechniques(panel){
   }
 }
 
+
+/* ---------- plush therapy ---------- */
+const PLUSH_CATS=[
+{cat:'励まし',phrases:[
+'よくここまで頑張ってきたね。今日はそれだけで十分だよ。',
+'大丈夫、ゆっくりでいいよ。あなたのペースで進もう。',
+'つらい日もあるよね。それでも、あなたはちゃんとやっているよ。',
+'完璧じゃなくていいよ。できたところを一緒に数えよう。',
+'あなたは一人じゃないよ。ここにいるからね。']},
+{cat:'欲しかった言葉',phrases:[
+'生まれてきてくれて、ありがとう。',
+'あなたの気持ちは、大切にしていいんだよ。',
+'泣いてもいいよ。弱いからじゃない、疲れたからだよ。',
+'失敗しても、あなたの価値は変わらないよ。',
+'そのままで、愛されていいんだよ。']},
+{cat:'安心',phrases:[
+'今は安全だよ。深く息をして、ここにいていいよ。',
+'怖かったね。もう大丈夫、そばにいるよ。',
+'何も起きていない今を、一緒に確認しよう。',
+'肩の力を抜いていいよ。守らなくていい時間だよ。',
+'この場所では、急がなくていいよ。']},
+{cat:'休む許可',phrases:[
+'休んでいいよ。休むことも、大切な仕事だよ。',
+'今日はもう十分やったよ。あとは休もう。',
+'何もしない時間も、あなたには必要だよ。',
+'明日のことは明日考えよう。今は温かくして休もう。',
+'頑張らない日があっても、あなたは大丈夫だよ。']},
+{cat:'失敗したとき',phrases:[
+'失敗は、あなたそのものじゃないよ。一つの出来事だよ。',
+'恥ずかしく感じたんだね。それでも、あなたは悪くないよ。',
+'次に活かせることが一つあれば、それで十分だよ。',
+'謝ることはできても、自分を責め続けなくていいよ。',
+'立ち直るのに時間がかかってもいいよ。待っているからね。']}
+];
+const PLUSH_FIELDS=['使ったぬいぐるみ・クッション（名前があれば）','かけた言葉','かける前に感じていたこと・欲しかったこと','かけた後に残った感覚・気づき','次にかけたい言葉'];
+let plushPhrase='大丈夫、ゆっくりでいいよ。あなたのペースで進もう。';
+function plushShareText(){
+return 'SCHEMA LABに「ぬいぐるみ療法コーナー」ができました。ぬいぐるみを実際に抱っこしながら、自分に励ましや「言ってほしかった言葉」を声に出してかける練習ができます。言葉ライブラリと呼吸ガイドつきで、記録は端末内だけに保存されます。\n#SCHEMALAB #セルフコンパッション';
+}
+function openPlushRecord(panel,phrase){
+stopBreath();
+d.drafts['ぬいぐるみ抱っこ']={before:'未評価',after:'未評価',fields:['',phrase||'','','',''],updated:new Date().toISOString()};
+save();
+panel.replaceChildren();
+panel.append(panelHead(9));
+const back=E('div','btnrow');
+back.append(B('← ぬいぐるみ療法に戻る','btn ghost',()=>page(9)));
+panel.append(back);
+renderWork(panel,'ぬいぐるみ抱っこ',PLUSH_FIELDS,{backLabel:'ぬいぐるみ療法に戻る',backPage:9});
+window.scrollTo({top:0});
+}
+let breathTimer=null,breathRunning=false;
+function stopBreath(){
+if(breathTimer){clearTimeout(breathTimer);breathTimer=null}
+breathRunning=false;
+}
+function renderPlush(panel){
+const intro=E('div','callout teal');
+const ip=E('p');
+ip.append(E('b','','これは何をする場所？：'),document.createTextNode('ぬいぐるみを実際に抱っこしながら、励ましや「言ってほしかった言葉」を、自分に向けて声に出してかける練習です。スキーマ療法でいう「健康な大人」が「傷ついた子ども」に語りかけるイメージで、セルフコンパッション（自分への思いやり）を、頭の中だけでなく身体と声を使って練習します。ぬいぐるみがなければ、クッション・毛布・タオルでも大丈夫です。'));
+intro.append(ip);
+panel.append(intro);
+const warn=E('div','callout');
+warn.append(E('p','','大切な注意：これは自己観察のための練習で、医療行為や治療ではありません。つらい記憶や強い苦痛が出てきたら無理に続けず、中断して大丈夫です。その場合は「安全な場所・グラウンディング」や、周囲の人・専門機関への相談を優先してください。'));
+panel.append(warn);
+
+panel.append(E('h3','sec','進め方'));
+const steps=E('div','grid3');
+[['STEP 1 / 用意する','お気に入りのぬいぐるみを用意します。なければクッションや毛布でも構いません。静かに座れる場所を選びます。'],
+['STEP 2 / 抱っこする','胸の前で両腕で抱っこします。重さと柔らかさを感じながら、呼吸をゆっくりにします。'],
+['STEP 3 / 言葉を選ぶ','下のライブラリから、今の自分にかけたい言葉を1つ選びます。自分で書いた言葉でも大丈夫です。'],
+['STEP 4 / 声に出す','小さな声で大丈夫です。選んだ言葉を、抱っこしている相手に話すように、自分に向けて声に出します。'],
+['STEP 5 / 受け取る','言い終わったら少し待ちます。身体や気持ちに残った感覚を観察して、セッションとして記録できます。']
+].forEach(sx=>{const c=E('div','mini-card');c.append(E('div','k mono',sx[0]),E('p','',sx[1]));steps.append(c)});
+panel.append(steps);
+
+/* practice stage */
+panel.append(E('h3','sec','練習エリア'));
+const stage=E('div','phrase-stage');
+const stageLabel=E('div','k mono','今かける言葉');stageLabel.style.color='var(--teal-d)';
+const big=E('div','phrase-big',plushPhrase);
+stage.append(stageLabel,big);
+const stageRow=E('div','btnrow');stageRow.style.justifyContent='center';
+stageRow.append(B('この言葉をコピー','btn ghost',()=>copyText(plushPhrase,'言葉をコピーしました。')));
+stageRow.append(B('この言葉でセッションを記録する','btn primary',()=>openPlushRecord(panel,plushPhrase)));
+stage.append(stageRow);
+panel.append(stage);
+
+const breathBox=E('div','mini-card');
+breathBox.append(E('div','k mono','呼吸ガイド（任意）'));
+breathBox.append(E('p','d','言葉をかける前に、4秒吸って6秒吐く呼吸を数回どうぞ。ぬいぐるみのお腹が上下するのを感じるつもりで。'));
+const bw=E('div','breath-wrap');
+const circle=E('div','breath-circle');const bear=E('span','','🧸');circle.append(bear);
+const cue=E('div','breath-cue','止まっています');
+const rounds=E('div','note','');
+bw.append(circle,cue,rounds);breathBox.append(bw);
+const brow=E('div','btnrow');brow.style.justifyContent='center';
+const bBtn=B('呼吸ガイドを始める','btn',()=>{
+if(breathRunning){stopBreath();cue.textContent='止まっています';bBtn.textContent='呼吸ガイドを始める';circle.style.transition='none';circle.style.transform='scale(1)';return}
+breathRunning=true;bBtn.textContent='呼吸ガイドを止める';
+let n=0;
+const inhale=()=>{
+if(!breathRunning)return;
+n++;rounds.textContent=n+' 回目';
+cue.textContent='吸って…（4秒）';
+circle.style.transition='transform 4s linear';circle.style.transform='scale(1.28)';
+breathTimer=setTimeout(exhale,4000);
+};
+const exhale=()=>{
+if(!breathRunning)return;
+cue.textContent='吐いて…（6秒）';
+circle.style.transition='transform 6s linear';circle.style.transform='scale(1)';
+breathTimer=setTimeout(inhale,6000);
+};
+inhale();
+});
+brow.append(bBtn);breathBox.append(brow);
+panel.append(breathBox);
+pageCleanup=()=>{stopBreath()};
+
+const checks=E('div','word-grid');
+[['抱っこした','ぬいぐるみ（またはクッション）を胸の前で抱っこした'],
+['声に出した','選んだ言葉を、小さくても声に出して言った'],
+['受け取った','言い終わった後、身体と気持ちの感覚を少し観察した']
+].forEach(c=>{
+const lab=E('label','check-row');
+const cb=E('input');cb.type='checkbox';
+const tx=E('span');tx.append(E('b','',c[0]),document.createTextNode('：'+c[1]));
+lab.append(cb,tx);checks.append(lab);
+});
+panel.append(checks);
+
+/* word library */
+panel.append(E('h3','sec','言葉ライブラリ'));
+panel.append(E('p','note','カテゴリで絞り込めます。「練習エリアに置く」で上の大きな表示にセットされます。'));
+let cat='すべて';
+const chipsRow=E('div','meta-chips');
+const grid=E('div','word-grid lib-grid');
+function setPhrase(t){
+plushPhrase=t;big.textContent=t;
+stage.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function drawWords(){
+grid.replaceChildren();
+PLUSH_CATS.forEach(g=>{
+if(cat!=='すべて'&&g.cat!==cat)return;
+g.phrases.forEach(t=>{
+const card=E('div','word-card');
+card.append(chip(g.cat,'teal'),E('div','wp',t));
+const row=E('div','btnrow');
+row.append(B('練習エリアに置く','btn small',()=>setPhrase(t)));
+row.append(B('コピー','btn ghost small',()=>copyText(t,'言葉をコピーしました。')));
+card.append(row);grid.append(card);
+});
+});
+if(d.mywords.length&&cat==='自分の言葉'){
+d.mywords.forEach(t=>{
+const card=E('div','word-card');
+card.append(chip('自分の言葉','amber'),E('div','wp',t));
+const row=E('div','btnrow');
+row.append(B('練習エリアに置く','btn small',()=>setPhrase(t)));
+row.append(B('コピー','btn ghost small',()=>copyText(t,'言葉をコピーしました。')));
+card.append(row);grid.append(card);
+});
+}
+}
+function refreshCats(){
+chipsRow.querySelectorAll('.toggle-btn').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.cat===cat)));
+}
+['すべて'].concat(PLUSH_CATS.map(g=>g.cat)).concat(['自分の言葉']).forEach(c=>{
+const b=B(c,'toggle-btn',()=>{cat=c;refreshCats();drawWords()});
+b.dataset.cat=c;
+b.setAttribute('aria-pressed',String(c===cat));
+chipsRow.append(b);
+});
+const randRow=E('div','btnrow');
+randRow.append(B('今日のひとことを引く','btn',()=>{
+const all=PLUSH_CATS.flatMap(g=>g.phrases).concat(d.mywords);
+setPhrase(all[Math.floor(Math.random()*all.length)]);
+toast('言葉を引きました。練習エリアを見てください。');
+}));
+panel.append(chipsRow,randRow,grid);
+drawWords();
+
+/* my words */
+panel.append(E('h3','sec','自分の言葉を作る'));
+panel.append(E('p','note','「本当は言ってほしかった言葉」「今の自分に言ってあげたい言葉」を、自分の文で書いて保存できます。保存した言葉はライブラリの「自分の言葉」にも出ます。端末内だけに保存されます。'));
+const myTa=E('textarea');myTa.placeholder='例：あなたは悪くないよ。ずっと頑張ってきたの、知っているよ。';myTa.setAttribute('aria-label','自分の言葉');
+panel.append(myTa);
+const myRow=E('div','btnrow');
+myRow.append(B('この言葉を保存する','btn primary',()=>{
+const t=myTa.value.trim();
+if(!t){toast('言葉を入力してください。');return}
+d.mywords.push(t);
+if(save()){toast('自分の言葉を保存しました。');page(9,{keepScroll:true,noFocus:true})}
+}));
+myRow.append(B('書いた言葉をそのまま練習エリアに置く','btn ghost',()=>{
+const t=myTa.value.trim();
+if(!t){toast('言葉を入力してください。');return}
+setPhrase(t);
+}));
+panel.append(myRow);
+if(d.mywords.length){
+const list=E('div','word-grid');
+d.mywords.forEach((t,idx)=>{
+const card=E('div','word-card');
+card.append(chip('自分の言葉','amber'),E('div','wp',t));
+const row=E('div','btnrow');
+row.append(B('練習エリアに置く','btn small',()=>setPhrase(t)));
+row.append(B('削除','btn danger small',()=>{
+if(confirm('この言葉を削除しますか？')){d.mywords.splice(idx,1);save();page(9,{keepScroll:true,noFocus:true})}
+}));
+card.append(row);list.append(card);
+});
+panel.append(list);
+}
+
+/* recent sessions */
+const sessions=d.entries.filter(e=>e.type==='ぬいぐるみ抱っこ');
+panel.append(E('h3','sec','セッション記録'));
+panel.append(E('p','note','練習の後に、使ったぬいぐるみ・かけた言葉・前後の感覚を記録できます。記録は「記録管理」に保存され、下書きも自動保存されます。'));
+const srow=E('div','btnrow');
+srow.append(B('セッションを記録する','btn primary',()=>openPlushRecord(panel,plushPhrase)));
+panel.append(srow);
+if(sessions.length){
+sessions.slice(-3).reverse().forEach(e=>{
+const c=E('div','mini-card');
+c.append(E('div','k mono',e.date));
+const said=e.answers.find(a=>a[0]==='かけた言葉');
+c.append(E('p','',said&&said[1]?said[1]:'（言葉の記録なし）'));
+const row=E('div','btnrow');row.append(B('記録管理で見る','btn ghost small',()=>page(8)));
+c.append(row);panel.append(c);
+});
+}
+
+panel.append(sharePanel({
+title:'Xでぬいぐるみ療法コーナーを紹介する',
+note:'コーナーの紹介だけの文面です。あなたのセッション記録や保存した言葉は含まれません。',
+templates:[{id:'plush',title:'コーナー紹介',desc:'個人の記録を含まない紹介文です。',text:plushShareText()}]
+}));
+}
+
 /* ---------- results ---------- */
 function summaryText(scores,dateIso){
 const rank=ranking(scores);
@@ -1533,6 +1801,7 @@ if(!Array.isArray(d.v2history))d.v2history=[];
 if(!Array.isArray(d.entries))d.entries=[];
 if(!d.drafts||typeof d.drafts!=='object')d.drafts={};
 if(!d.ui||typeof d.ui!=='object')d.ui={};
+if(!Array.isArray(d.mywords))d.mywords=[];
 if(save()){toast('記録を読み込みました。');page(8,{noFocus:true})}
 }
 
@@ -1542,7 +1811,7 @@ danger.append(E('p','note','回答・履歴・記録・下書きをすべて消�
 const drow=E('div','btnrow');
 drow.append(B('全記録を削除する','btn danger',()=>{
 if(confirm('全記録を削除しますか？この操作は元に戻せません。')&&confirm('本当に削除しますか？バックアップは済んでいますか？')){
-localStorage.removeItem('schemaLab');d={};normItems();d.v2history=[];d.entries=[];d.drafts={};d.ui={};
+localStorage.removeItem('schemaLab');d={};normItems();d.v2history=[];d.entries=[];d.drafts={};d.ui={};d.mywords=[];
 toast('全記録を削除しました。');page(8,{noFocus:true});
 }
 }));
