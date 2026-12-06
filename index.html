@@ -1,6 +1,1556 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCHEMA LAB</title><style>*{box-sizing:border-box}body{font:15px/1.8 system-ui,sans-serif;background:#f4f4f2;color:#222;max-width:760px;margin:auto;padding:22px}h1{letter-spacing:.15em;margin-bottom:0}small{color:#666}section{background:white;border:1px solid #bbb;padding:18px;margin:16px 0}button,select,textarea,input{font:inherit;padding:10px;border:1px solid #777;background:white;color:#222}button{cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}textarea{width:100%;min-height:90px}label{display:block;margin:12px 0}progress{width:100%;accent-color:#333}button.primary{background:#222;color:white}h2{font-size:19px}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{border-bottom:1px solid #ccc;padding:12px 0}summary{cursor:pointer;font-weight:600}button{margin:3px;min-height:44px}select{max-width:100%}label select{display:block;margin-top:6px}h2{border-bottom:2px solid #222;padding-bottom:8px}</style><h1>SCHEMA LAB</h1><small>SELF-REFLECTION SYSTEM / 心理構造研究室 / VER. 2.0</small><p>自己理解のための個人記録システム。独自のチェック項目であり、診断・治療・正式な心理検査ではありません。</p><nav id="nav"></nav><main id="main"></main><script>const R=[["情緒的剥奪", "分離と拒絶", "理解や慰めが得られないという予期", "支援を求めず我慢する", "安心できる相手に小さなお願いをする", "気持ちを理解してもらえないと感じる|慰めを求めても無駄だと思う|困っても誰にも相談しない|自分の感情に関心を持つ人はいないと思う|必要な支援を言葉にしにくい|親しい人にも孤独を感じる"], ["見捨てられ・不安定", "分離と拒絶", "重要な関係が続かないという予期", "確認を繰り返す、先に距離を置く", "安全な関係で連絡の希望を伝える", "返信が遅いと関係が終わると思う|親しい人の態度の変化が怖い|別れを想像して不安になる|安心の確認を繰り返す|一人になることを恐れる|関係の安定を信じにくい"], ["不信・虐待", "分離と拒絶", "他者から傷つけられるという予期", "警戒、回避", "安全性を確認し段階的に信頼する", "親切に裏があると思う|秘密を悪用されると心配する|他人の意図を警戒する|弱みを見せにくい|人に頼ると危険だと感じる|境界を侵されると予期する"], ["社会的孤立", "分離と拒絶", "所属できないという感覚", "集団を避ける", "共通の関心を持つ場で短く交流する", "集団で浮いていると思う|自分だけ違うと感じる|所属感を持ちにくい|交流の前から諦める|共通点より違いが気になる|仲間に入ることをためらう"], ["欠陥・恥", "分離と拒絶", "自分には根本的な欠陥があるという信念", "隠す、自己批判", "行動の評価と人格の価値を分ける", "本当の自分を知られると嫌われると思う|褒め言葉を信じにくい|欠点を隠したい|失敗すると人格まで否定する|愛される資格がないと感じる|他人と比べて恥を感じる"], ["失敗", "自律性と達成", "達成できないという予期", "挑戦を避ける", "小さな課題を試し結果を記録する", "挑戦前から失敗を予想する|他人より能力が低いと思う|成功を偶然と考える|課題を避ける|成果を認めにくい|失敗を将来全体に広げて考える"], ["依存・無能", "自律性と達成", "自力で生活上の課題に対処できないという信念", "判断を委ねる", "低リスクな選択を自分で行う", "自分で判断するのが不安|日常の決定に助言が必要だと思う|新しい作業を一人で始めにくい|自分の判断を信じにくい|他人の許可を待つ|小さな問題も解決できないと思う"], ["危害や病気への脆弱性", "自律性と達成", "災害や病気などへの過大な脅威予期", "確認、回避", "現実的な備えと過剰な確認を区別する", "最悪の事態を想像する|危険が迫る感覚がある|不確実性が苦手|安全確認を繰り返す|身体の変化を過度に心配する|心配で活動を控える"], ["巻き込まれ・未発達の自己", "自律性と達成", "他者との心理的境界が曖昧になる", "希望を同一化する", "自分だけの好みを一つ選ぶ", "身近な人と自分の希望を区別しにくい|別々の意見に罪悪感がある|相手の感情に責任を感じる|自分の好みがわからない|一人の時間に不安がある|相手と違う選択をためらう"], ["服従", "他者志向", "拒絶や報復を避けるために欲求を抑える", "従う", "安全な場で小さな断りを練習する", "反対意見を言いにくい|怒られないように従う|嫌でも引き受ける|自分の希望を隠す|断ると報復されると感じる|不満をため込む"], ["自己犠牲", "他者志向", "他者の欲求を過度に優先する", "自分の休息を削る", "支援と自分の休息を両立する", "他人を優先して疲れる|休むと罪悪感がある|頼まれると無理をする|自分の必要を後回しにする|助けを受けるのが苦手|他者の苦痛を引き受けすぎる"], ["承認・評価希求", "他者志向", "自己価値が外部評価に左右される", "評価に合わせる", "評価と無関係な価値を選ぶ", "評価で自己価値が変わる|反応がないと不安になる|好みより評判を優先する|賞賛を求めすぎる|批判で自分の価値が揺らぐ|人に合わせて目標を変える"], ["否定・悲観", "過剰警戒と抑制", "否定的側面に注意が偏る", "心配を続ける", "良い点と悪い点を同時に記録する", "良い面より悪い面が気になる|成功しても次の問題を考える|楽観すると危険だと思う|悪い結果を予期する|小さな問題が頭から離れない|良い出来事を軽視する"], ["感情抑制", "過剰警戒と抑制", "感情表現を過度に抑える", "感情を隠す", "安全な範囲で感情を言語化する", "感情を見せるのを避ける|泣くことを恥じる|喜びも抑える|怒りを言葉にしにくい|感情より理屈だけを優先する|自然な反応を抑える"], ["厳格な基準", "過剰警戒と抑制", "過度に高い基準を満たす必要がある", "過労、完璧主義", "十分な水準を先に決める", "完璧でなければと思う|休息中も課題が気になる|達成しても満足しない|小さなミスが許せない|自分に厳しい規則を課す|楽しみより成果を優先する"], ["特権意識", "制約の障害", "相互性や制限を軽視する傾向", "要求を押し通す", "相手の必要と自分の必要を並べる", "自分には特別扱いが必要と思う|制限に強く反発する|相手の都合を考えず要求する|待つことを不公平と感じる|自分の希望を優先しすぎる|共通のルールを軽視する"], ["自制・自己規律の不足", "制約の障害", "不快感への耐性や衝動調整の困難", "課題を中断する", "短時間の課題と休憩を組み合わせる", "不快な課題をすぐやめる|衝動を調整しにくい|長期目標より目先を優先する|退屈に耐えにくい|予定を守るのが難しい|感情のまま行動する"], ["懲罰性", "過剰警戒と抑制", "誤りには厳しい罰が必要という信念", "非難、自己攻撃", "罰ではなく修復と学習を考える", "失敗には罰が必要と思う|事情を考慮しにくい|自分の誤りを許せない|他者のミスに厳しい|反省しても責め続ける|優しさは甘えだと思う"]];
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCHEMA LAB | 心理構造研究室</title>
+<meta name="description" content="自己理解のための個人記録システム。108項目チェック、スキーマ辞典、感情日記、経過分析をこの端末内だけで記録できる自己観察ツールです。診断・治療・正式な心理検査ではありません。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SCHEMA LAB | 心理構造研究室">
+<meta property="og:description" content="自己理解のための個人記録システム。108項目チェックと自己観察の記録を、この端末内だけで。">
+<meta property="og:url" content="https://blueskyasteroid-cmd.github.io/SCHEMA-LAB-Ver.2.0/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SCHEMA LAB | 心理構造研究室">
+<meta name="twitter:description" content="自己理解のための個人記録システム。108項目チェックと自己観察の記録を、この端末内だけで。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b6b5d'/%3E%3Cpath d='M26 10h12v6l8 20a8 8 0 0 1-7 11H25a8 8 0 0 1-7-11l8-20z' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M22 36h20' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f3f5f1; --card:#ffffff; --ink:#16202b; --muted:#5b6b7a; --faint:#8494a5;
+  --line:#cfd8d3; --line2:#e3e9e5;
+  --teal:#0b6b5d; --teal-dark:#084f44; --teal-soft:#e5f1ee;
+  --amber:#9a5b00; --amber-soft:#fdf3e0; --red:#b42318; --red-soft:#fdf0ef;
+  --dark:#12201c;
+  --dom0:#b42318; --dom0bg:#fdf0ef;
+  --dom1:#175cd3; --dom1bg:#eff4ff;
+  --dom2:#6941c6; --dom2bg:#f4f0ff;
+  --dom3:#b54708; --dom3bg:#fffaeb;
+  --dom4:#027a48; --dom4bg:#ecfdf3;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(18,32,28,.06),0 4px 14px rgba(18,32,28,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font:16px/1.75 system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  background:
+    linear-gradient(rgba(11,107,93,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(11,107,93,.05) 1px,transparent 1px),
+    var(--paper);
+  background-size:24px 24px;
+}
+.mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Consolas,"Noto Sans Mono",monospace}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px;border-radius:6px}
+#pageTitle:focus{outline:none}
+a{color:var(--teal-dark)}
+h1,h2,h3{line-height:1.35;margin:0}
+p{margin:0 0 10px}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
 
-const main=document.querySelector('#main');let d={};try{d=JSON.parse(localStorage.getItem('schemaLab')||'{}')}catch{};const E=(t,s)=>{let e=document.createElement(t);if(s!==undefined)e.textContent=s;return e};function save(){try{localStorage.setItem('schemaLab',JSON.stringify(d));return true}catch{alert('保存できません');return false}}function B(s,f){let b=E('button',s);b.onclick=f;return b}let sec;function add(t,s){let e=E(t,s);sec.append(e);return e}function select(opts){let s=E('select');opts.forEach((v,i)=>s.add(new Option(v,i)));sec.append(s);return s}function bar(n,v,max=5){add('p',n+'：'+(v==null?'未回答':v.toFixed(2)+' / '+max));if(v!=null){let p=add('progress');p.max=max;p.value=v}}const tabs=['概要','108項目チェック','スキーマ辞典','モード観察','心理技法','感情日記','ケース概念化','経過分析','記録管理'];function page(i){main.replaceChildren();sec=addSection();add('small','MODULE '+String(i).padStart(2,'0'));add('h2',tabs[i]);if(i===0){add('p','スキーマは持続的な認知・感情のパターン、モードは現在活性化している状態です。対処は降伏・回避・過剰補償に整理できます。');add('p','中核的感情欲求：安全な愛着、自律性と有能感、感情・欲求の表現、自発性と遊び、現実的な制限。');add('p','本システムは独自の自己観察ツールです。YSQ・SMIなどの標準化検査ではなく、診断や治療効果の判定はできません。');add('p','参考文献：Young, Klosko & Weishaar (2003), Schema Therapy: A Practitioner’s Guide. Arntz & Jacob (2013), Schema Therapy in Practice.');sec.append(B('チェックを開始',()=>page(1)))}if(i===1){add('p','過去4週間を振り返り、各項目を1〜5で評価。未回答は集計から除外します。全6項目回答したスキーマのみ平均を表示します。');let all=R.map((r,j)=>{let det=E('details');det.open=j===0;det.append(E('summary',r[0]));sec.append(det);return r[5].split('|').map((q,k)=>{let l=E('label',q),s=E('select');['未回答','1 ほとんどない','2 少ない','3 ときどき','4 多い','5 非常に多い'].forEach((v,n)=>s.add(new Option(v,n)));s.value=d.items?.[j]?.[k]||0;l.append(s);det.append(l);return s})});sec.append(B('集計・保存',()=>{d.items=all.map(a=>a.map(s=>+s.value));d.v2history=[...(d.v2history||[]),{date:new Date().toISOString(),scores:d.items.map(a=>a.every(Boolean)?a.reduce((x,y)=>x+y,0)/6:null)}];if(save())page(7)}))}if(i===2){R.forEach(r=>{let a=E('details');a.append(E('summary',r[0]+' / '+r[1]),E('p','概念：'+r[2]),E('p','対処の例：'+r[3]),E('p','行動実験の候補：'+r[4]),E('p','形成背景は個人によって異なり、この傾向だけから過去の体験を推定できません。'));sec.append(a)})}if(i===3){work('モード観察',['現在の状況','活性化したモード（複数可）：傷ついた子供／怒れる子供／衝動的な子供／規律不足の子供／幸せな子供／懲罰的な親／要求的な親／従順な降伏者／切り離された防衛者／自己慰撫者／過剰補償者／健康な大人','そのモードの役割・守ろうとしているもの','満たされていない欲求','健康な大人からの応答'])}if(i===4){Object.keys(W).forEach(k=>sec.append(B(k,()=>{sec.replaceChildren();add('h2',k);work(k,W[k]);sec.append(B('技法一覧',()=>page(4)))})))}if(i===5)work('感情日記',['観察できる出来事','感情・身体感覚','自動思考と確信度（0〜100）','活性化したスキーマとモード','対処（降伏・回避・過剰補償）','短期的な利点と長期的な代償','必要な支援と次の行動']);if(i===6)work('ケース概念化',['現在困っている反復パターン','形成背景の仮説（記憶を掘り起こす必要はありません）','中核的感情欲求','スキーマと誘発状況','モードの移り変わり','対処行動と維持要因','保護要因・強み・支援者','具体的な目標と見直し日']);if(i===7){let h=d.v2history||[],last=h.at(-1);add('p','独自項目の平均値。臨床的な基準値や重症度区分はありません。');R.forEach((r,j)=>bar(r[0],last?.scores[j]));add('h3','領域別平均（全スキーマ回答済みの場合のみ）');[...new Set(R.map(r=>r[1]))].forEach(g=>{let a=R.map((r,j)=>r[1]===g?j:-1).filter(j=>j>=0).map(j=>last?.scores[j]);bar(g,a.every(v=>v!=null)?a.reduce((x,y)=>x+y,0)/a.length:null)});add('h3','経時比較');let s=select(R.map(r=>r[0]));let out=add('div');function trend(){out.replaceChildren();h.forEach(x=>{let v=x.scores[+s.value];out.append(E('p',new Date(x.date).toLocaleString()+'：'+(v==null?'未回答':v.toFixed(2))));if(v!=null){let p=E('progress');p.max=5;p.value=v;out.append(p)}})}s.onchange=trend;trend();if(d.history?.length)add('p','旧版の単項目記録は保持されていますが、新版とは直接比較しません。')}if(i===8){add('p','記録はブラウザ内に保存され、暗号化されません。共有端末では使用に注意してください。');(d.entries||[]).forEach((e,j)=>{let a=E('details');a.append(E('summary',e.date+' '+e.type),E('pre',e.answers.map(a=>a.join('\n')).join('\n\n')),B('この記録を削除',()=>{if(confirm('削除しますか？')){d.entries.splice(j,1);save();page(8)}}));sec.append(a)});sec.append(B('JSON書き出し',()=>{let a=E('a');let u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.href=u;a.download='schema-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}),B('全記録削除',()=>{if(confirm('全記録を削除しますか？')){localStorage.removeItem('schemaLab');d={};page(8)}}))}}
-function addSection(){let s=E('section');main.append(s);return s}function work(type,qs){add('p','現在の出来事を対象にしてください。苦痛が強い場合は中断し、安全な場所で周囲の物や足裏の感覚を確認してください。');add('label','開始時の苦痛（0〜10、任意）');let before=select(['未評価',...Array.from({length:11},(_,i)=>String(i))]);let fields=qs.map(q=>{add('label',q);return add('textarea')});add('label','終了時の苦痛（0〜10、任意）');let after=select(['未評価',...Array.from({length:11},(_,i)=>String(i))]);sec.append(B('記録を保存',()=>{d.entries=[...(d.entries||[]),{date:new Date().toLocaleString(),type,answers:[['開始時の苦痛',before.selectedOptions[0].text],...qs.map((q,j)=>[q,fields[j].value]),['終了時の苦痛',after.selectedOptions[0].text]]}];if(save())page(8)}),B('中断（未保存）',()=>page(0)))}
-const W={'認知的再構成':['自動思考・確信度','支持する観察事実','反証する観察事実','別の説明','均衡の取れた考え・再評価'],'ソクラテス式質問':['何を事実と仮定しているか','他の可能性は何か','友人ならどう考えるか','この信念の利点と代償','検証可能な次の一歩'],'モード対話・文章版':['現在の軽い困り事','批判的な声を短く要約（強い暴言は再現しない）','傷ついた側の感情と必要','健康な大人による保護・現実的な応答'],'行動実験':['予測と確信度','安全で小さな実験（危険な相手には接触しない）','観察する指標','実際の結果（実施後）','学びと次の計画'],'フラッシュカード':['誘発状況','スキーマによる解釈','現実的で思いやりのある言葉','安全な対処行動'],'セルフコンパッション':['現在の苦しさ','自分に必要な配慮','友人に向けるような言葉','今日できる小さなケア'],'安全な場所・グラウンディング':['目を開けたまま確認できる安全な物や場所','見えるもの・聞こえる音・足の感覚','今選べる行動や頼れる人'],'境界線と欲求表現':['自分の必要と相手の必要','安全性の確認','具体的なお願い・断り方','無理なく実行できる範囲']};tabs.forEach((t,i)=>document.querySelector('#nav').append(B(t,()=>page(i))));page(0);
-</script></html>
+/* ---------- header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--dark);color:#eef5f2;
+  border-bottom:3px solid var(--teal);
+}
+.topbar-in{max-width:1180px;margin:auto;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;min-width:0;flex:1}
+.brand .mark{flex:none;width:42px;height:42px;border:1.5px solid #57b7a4;border-radius:10px;display:grid;place-items:center;background:rgba(87,183,164,.12)}
+.brand h1{font-size:21px;letter-spacing:.22em;font-weight:800;white-space:nowrap}
+.brand .sub{font-size:11px;letter-spacing:.14em;color:#a9c6bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver{font-size:11px;border:1px solid #57b7a4;color:#bfe6da;border-radius:999px;padding:2px 9px;letter-spacing:.08em}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.save-status{font-size:12px;color:#a9c6bd}
+.save-status b{color:#eef5f2;font-weight:600}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:9px 18px;border-radius:11px;border:1.5px solid var(--teal);
+  background:var(--card);color:var(--teal-dark);font-weight:700;text-decoration:none;
+  transition:background .15s,transform .05s;
+}
+.btn:hover{background:var(--teal-soft)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-dark)}
+.btn.ghost{border-color:var(--line);color:var(--ink);font-weight:600}
+.btn.ghost:hover{background:#eef2ef}
+.btn.danger{border-color:#e5a49e;color:var(--red);background:#fff}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.x{background:#000;border-color:#000;color:#fff}
+.btn.x:hover{background:#262626}
+.btn.small{min-height:40px;padding:6px 13px;font-size:14px;border-radius:9px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.xlogo{width:15px;height:15px;flex:none}
+
+/* ---------- layout ---------- */
+.layout{max-width:1180px;margin:auto;padding:18px;display:grid;grid-template-columns:252px minmax(0,1fr);gap:18px;align-items:start}
+nav#nav{position:sticky;top:86px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px}
+nav#nav .nav-title{font-size:11px;letter-spacing:.18em;color:var(--muted);padding:6px 8px 8px}
+.navbtn{
+  display:flex;gap:10px;align-items:center;width:100%;text-align:left;
+  background:none;border:none;border-left:4px solid transparent;border-radius:9px;
+  padding:10px 9px;min-height:48px;color:var(--ink);
+}
+.navbtn:hover{background:#eef4f1}
+.navbtn .num{font-size:11px;color:var(--faint);letter-spacing:.06em;flex:none;width:26px}
+.navbtn .lbl{font-weight:700;font-size:15px}
+.navbtn .en{display:block;font-size:10px;letter-spacing:.14em;color:var(--faint);font-weight:600}
+.navbtn[aria-current="page"]{background:var(--teal-soft);border-left-color:var(--teal)}
+.navbtn[aria-current="page"] .num{color:var(--teal)}
+main{min-width:0}
+main:focus{outline:none}
+
+/* ---------- panels ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+.panel-head{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
+.module-code{font-size:11px;letter-spacing:.2em;color:var(--teal);font-weight:700}
+.panel-head h2{font-size:24px;margin:4px 0 6px}
+.purpose{color:var(--muted);margin:0}
+.meta-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:#fbfcfb;color:var(--muted)}
+.chip.teal{background:var(--teal-soft);border-color:#bcd9d1;color:var(--teal-dark)}
+.chip.amber{background:var(--amber-soft);border-color:#ecd9ac;color:var(--amber)}
+.chip.done{background:var(--dom4bg);border-color:#a6e9c5;color:var(--dom4)}
+h3.sec{font-size:17px;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line2)}
+h3.sec:first-of-type{margin-top:6px}
+.note{font-size:13.5px;color:var(--muted)}
+.callout{border:1px solid #ecd9ac;background:var(--amber-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+.callout.teal{border-color:#bcd9d1;background:var(--teal-soft)}
+.callout.red{border-color:#f0c4bf;background:var(--red-soft)}
+.callout p:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mini-card{border:1px solid var(--line2);border-radius:12px;padding:14px;background:#fdfefd}
+.mini-card .k{font-size:11px;letter-spacing:.16em;color:var(--faint);font-weight:700}
+.mini-card .v{font-size:24px;font-weight:800;line-height:1.3}
+.mini-card .d{font-size:13px;color:var(--muted)}
+.stat-v small{font-size:13px;color:var(--muted);font-weight:600}
+
+/* ---------- progress bars ---------- */
+.bar-row{display:grid;grid-template-columns:minmax(120px,220px) 1fr 74px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line2)}
+.bar-row:last-child{border-bottom:none}
+.bar-label{font-weight:700;font-size:14.5px}
+.bar-label a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--faint)}
+.bar-label a:hover{color:var(--teal-dark)}
+.bar-track{height:14px;background:#edf1ee;border-radius:999px;overflow:hidden;border:1px solid var(--line2)}
+.bar-fill{height:100%;background:linear-gradient(90deg,#2b9d86,var(--teal));border-radius:999px;min-width:0}
+.bar-val{font-size:13.5px;text-align:right;color:var(--muted)}
+.bar-val b{color:var(--ink);font-size:15px}
+.big-progress{height:18px}
+.top-tag{font-size:10.5px;background:var(--ink);color:#fff;border-radius:5px;padding:1px 6px;letter-spacing:.08em;vertical-align:2px;margin-left:6px}
+
+/* ---------- specimen / schema cards ---------- */
+.spec{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden;scroll-margin-top:96px}
+.spec-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 14px;background:#f7faf8;border-bottom:1px solid var(--line2)}
+.spec-code{font-size:11.5px;letter-spacing:.14em;font-weight:800;color:var(--teal-dark)}
+.dom-chip{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;border:1px solid}
+.dom-0{color:var(--dom0);background:var(--dom0bg);border-color:#f0c4bf}
+.dom-1{color:var(--dom1);background:var(--dom1bg);border-color:#b9d0f7}
+.dom-2{color:var(--dom2);background:var(--dom2bg);border-color:#d3c4f7}
+.dom-3{color:var(--dom3);background:var(--dom3bg);border-color:#f2d5a7}
+.dom-4{color:var(--dom4);background:var(--dom4bg);border-color:#a6e9c5}
+.spec-body{padding:14px 16px}
+.spec-body h3{font-size:18px;margin-bottom:6px}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:4px 12px;font-size:14.5px;margin:8px 0}
+.kv dt{font-size:11px;letter-spacing:.12em;color:var(--faint);font-weight:800;padding-top:4px}
+.kv dd{margin:0}
+.spec.highlight{outline:3px solid #f5a623;outline-offset:2px}
+.spec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- check ---------- */
+.check-toolbar{position:sticky;top:78px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.check-toolbar .row1{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.check-toolbar .pct{font-size:22px;font-weight:800}
+.schema-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;max-height:88px;overflow-y:auto;padding-right:4px}
+.schip{font-size:12px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;min-height:34px;color:var(--muted)}
+.schip.part{border-color:#ecd9ac;background:var(--amber-soft);color:var(--amber)}
+.schip.done{border-color:#a6e9c5;background:var(--dom4bg);color:var(--dom4)}
+.schip:hover{border-color:var(--teal)}
+.scale-legend{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.scale-legend span{border:1px solid var(--line2);border-radius:7px;padding:2px 8px;background:#fbfcfb}
+.check-head{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:#f7faf8;border:none;border-bottom:1px solid var(--line2);padding:12px 14px;min-height:54px}
+.check-head .t{font-weight:800;font-size:16.5px;flex:1;min-width:0}
+.check-head .caret{color:var(--muted);font-size:13px;flex:none}
+.q{border:none;margin:0;padding:13px 16px;border-bottom:1px dashed var(--line2)}
+.q:last-child{border-bottom:none}
+.q legend{float:left;width:100%;font-weight:700;font-size:17px;padding:0;margin-bottom:11px}
+.q legend .qn{font-size:11px;color:var(--faint);letter-spacing:.1em;margin-right:8px}
+.q .clearwrap{clear:both}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;clear:both}
+.scale-opt{position:relative}
+.scale-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.scale-opt .box{display:block;height:100%;text-align:center;border:2px solid var(--line);border-radius:12px;padding:12px 2px 10px;background:#fff;min-height:68px}
+.scale-opt .n{display:block;font-size:23px;font-weight:800;line-height:1.2}
+.scale-opt .l{display:block;font-size:11px;color:var(--muted);line-height:1.35}
+.scale-opt:active .box{transform:scale(.97)}
+.scale-opt:hover .box{border-color:var(--teal)}
+.scale-opt input:focus-visible + .box{outline:3px solid #f5a623;outline-offset:2px}
+.scale-opt.sel .box{background:var(--teal);border-color:var(--teal);color:#fff}
+.scale-opt.sel .l{color:#d7ece6}
+.clear-btn{background:none;border:none;color:var(--muted);font-size:12.5px;text-decoration:underline;padding:5px 2px;min-height:34px}
+.confirm-panel{border:2px solid var(--amber);background:#fffdf6;border-radius:12px;padding:16px;margin-top:14px}
+.confirm-panel h3{margin-bottom:8px}
+
+/* ---------- forms ---------- */
+.field{margin:16px 0}
+.field label,.field .flabel{display:block;font-weight:700;margin-bottom:6px}
+.field .hint{font-size:13px;color:var(--muted);margin:-2px 0 7px}
+textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;resize:vertical;line-height:1.7}
+textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
+input[type="search"],input[type="text"],select{border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;background:#fff;min-height:48px}
+input[type="search"]:focus,input[type="text"]:focus,select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
+.distress{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.distress input[type="range"]{flex:1;min-width:170px;accent-color:var(--teal);height:36px}
+.distress .dv{font-size:20px;font-weight:800;min-width:74px}
+.toggle-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;min-height:42px;font-weight:700;color:var(--muted)}
+.toggle-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sticky-actions{position:sticky;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px rgba(18,32,28,.14);padding:11px;display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;z-index:30}
+.draft-note{font-size:13px;color:var(--muted);align-self:center}
+
+/* ---------- share ---------- */
+.share-box{border:1.5px solid var(--ink);border-radius:12px;padding:16px;margin:16px 0;background:#fdfefd}
+.share-box h3{display:flex;gap:9px;align-items:center;font-size:16.5px;margin-bottom:8px}
+.share-box .xmark{background:#000;color:#fff;border-radius:7px;width:28px;height:28px;display:grid;place-items:center;flex:none}
+.tpl-list{display:grid;gap:8px;margin:12px 0}
+.tpl{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;cursor:pointer;background:#fff}
+.tpl:hover{border-color:var(--teal)}
+.tpl.sel{border-color:var(--teal);background:var(--teal-soft)}
+.tpl input{margin-top:5px;width:19px;height:19px;accent-color:var(--teal);flex:none}
+.tpl .tt{font-weight:800}
+.tpl .td{font-size:13px;color:var(--muted)}
+.share-preview{width:100%;min-height:110px}
+.char-count{font-size:12.5px;color:var(--muted);text-align:right;margin-top:4px}
+.char-count.over{color:var(--red);font-weight:800}
+
+/* ---------- records ---------- */
+.rec-tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.rec-tools input[type="search"]{flex:1;min-width:180px}
+.rec{border:1px solid var(--line);border-radius:12px;margin-bottom:11px;background:#fff;overflow:hidden}
+.rec-head{width:100%;display:flex;gap:9px;align-items:center;text-align:left;background:#f7faf8;border:none;padding:12px 14px;min-height:52px;flex-wrap:wrap}
+.rec-head .dt{font-weight:800}
+.rec-body{padding:13px 16px;border-top:1px solid var(--line2)}
+.rec-body dt{font-weight:800;font-size:13.5px;color:var(--teal-dark);margin-top:11px}
+.rec-body dt:first-child{margin-top:0}
+.rec-body dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rec-body dd.empty{color:var(--faint)}
+.danger-zone{border:1.5px solid #f0c4bf;background:#fffafa;border-radius:12px;padding:16px;margin-top:20px}
+.empty-state{text-align:center;padding:30px 16px;color:var(--muted)}
+.empty-state .big{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:6px}
+
+/* ---------- trend chart ---------- */
+.chart-wrap{border:1px solid var(--line2);border-radius:12px;padding:12px;background:#fdfefd;overflow-x:auto}
+.chart-wrap svg{min-width:520px;width:100%;height:auto;display:block}
+table.trend{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+table.trend th,table.trend td{border-bottom:1px solid var(--line2);padding:7px 9px;text-align:left}
+table.trend th{font-size:11.5px;letter-spacing:.1em;color:var(--faint)}
+
+/* ---------- toast / footer ---------- */
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:22px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:11px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:min(92vw,520px);text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.25)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{max-width:1180px;margin:6px auto 30px;padding:0 18px}
+.foot-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;font-size:13.5px;color:var(--muted)}
+.foot-card b{color:var(--ink)}
+.foot-card p{margin-bottom:7px}
+
+/* ---------- focus (one question) mode ---------- */
+.mode-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mode-toggle .toggle-btn{min-height:48px;padding:9px 18px;font-size:15px}
+.focus-card{border:2px solid var(--teal);border-radius:16px;background:#fff;overflow:hidden;box-shadow:var(--shadow);scroll-margin-top:96px}
+.focus-body{padding:20px 18px 18px}
+.focus-qnum{font-size:12px;letter-spacing:.14em;color:var(--faint);font-weight:800}
+.focus-qtext{font-size:21px;font-weight:800;line-height:1.55;margin:8px 0 18px}
+.focus-opts{display:grid;gap:10px}
+.focus-opt{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  min-height:64px;padding:12px 16px;border:2px solid var(--line);border-radius:13px;background:#fff;
+}
+.focus-opt:hover{border-color:var(--teal);background:#f4faf8}
+.focus-opt:active{transform:scale(.99)}
+.focus-opt .fn{
+  flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--teal);
+  display:grid;place-items:center;font-size:19px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);
+}
+.focus-opt .fl{font-weight:800;font-size:16.5px}
+.focus-opt .fd{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.focus-opt.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.focus-opt.sel .fn{background:#fff;color:var(--teal-dark);border-color:#fff}
+.focus-opt.sel .fd{color:#d7ece6}
+.focus-opt .check{margin-left:auto;font-size:20px;font-weight:800;flex:none}
+.focus-nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.focus-nav .btn{min-height:52px;flex:1}
+.focus-dots{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}
+.focus-dots span{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line);background:#fff}
+.focus-dots span.ans{background:var(--teal);border-color:var(--teal)}
+.focus-dots span.cur{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber-soft)}
+.kbd-hint{font-size:12.5px;color:var(--faint);margin-top:10px}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;padding:12px}
+  nav#nav{position:sticky;top:64px;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:8px;scrollbar-width:none}
+  nav#nav::-webkit-scrollbar{display:none}
+  nav#nav .nav-title{display:none}
+  .navbtn{width:auto;flex:none;border-left:none;border-bottom:3px solid transparent;border-radius:9px;padding:8px 11px}
+  .navbtn[aria-current="page"]{border-bottom-color:var(--teal)}
+  .navbtn .en{display:none}
+  .navbtn .num{width:auto}
+  .check-toolbar{position:static;padding:12px}
+  .spec,.focus-card{scroll-margin-top:152px}
+  .schema-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;padding-bottom:6px;scrollbar-width:none}
+  .schema-chips::-webkit-scrollbar{display:none}
+  .schip{flex:none}
+  .scale-legend{display:none}
+  .check-toolbar .btnrow{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .check-toolbar .btnrow .btn,.check-toolbar .btnrow .toggle-btn{flex:none}
+  .mode-toggle .toggle-btn{flex:1}
+  .panel{padding:16px}
+  .grid3,.grid4{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:minmax(96px,150px) 1fr 64px}
+  .brand h1{font-size:17px}
+  .brand .sub{display:none}
+  .save-status{display:none}
+  .kv{grid-template-columns:96px 1fr}
+}
+@media (max-width:520px){
+  .ver{display:none}
+  .brand h1{letter-spacing:.1em}
+  .brand .mark{width:36px;height:36px}
+  .top-actions .btn{padding:7px 11px;font-size:13px}
+  .grid3,.grid4{grid-template-columns:1fr 1fr}
+  .scale-opt .l{font-size:9.5px}
+  .panel-head h2{font-size:20px}
+  .btn{padding:9px 13px}
+  .sticky-actions .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+@media print{
+  .topbar,nav#nav,.btnrow,.share-box,.sticky-actions,#toast,.check-toolbar{display:none!important}
+  body{background:#fff}
+  .layout{grid-template-columns:1fr;padding:0}
+  .panel{box-shadow:none;border:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="#bfe6da" stroke-width="4" stroke-linecap="round"><path d="M26 8h12M29 8v12L18 44a7 7 0 0 0 6 10h16a7 7 0 0 0 6-10L35 20V8"/><path d="M22 38h20"/></svg>
+      </span>
+      <div>
+        <h1>SCHEMA LAB</h1>
+        <div class="sub">SELF-REFLECTION SYSTEM / 心理構造研究室</div>
+      </div>
+      <span class="ver mono">VER. 2.0</span>
+    </div>
+    <div class="top-actions">
+      <span class="save-status" id="saveStatus">記録は<b>この端末内のみ</b>に保存</span>
+      <button type="button" class="btn x small" id="topShareBtn"></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <nav id="nav" aria-label="モジュール一覧"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<footer>
+  <div class="foot-card">
+    <p><b>大切な注意：</b>本システムは独自の自己観察ツールです。YSQ・SMIなどの標準化検査ではなく、診断・治療・治療効果の判定はできません。平均値に臨床的な基準値や重症度区分はありません。苦痛が強いときは中断し、必要に応じて信頼できる人や専門家に相談してください。</p>
+    <p><b>プライバシー：</b>記録はこのブラウザの localStorage に保存され、暗号化されません。外部へ送信されることはありません。共有端末では使用に注意してください。X共有は、あなたが共有ボタンを押したときだけ、画面に表示された文面がXへ渡ります。日記や記録の本文が自動で共有されることはありません。</p>
+    <p>参考文献：Young, Klosko &amp; Weishaar (2003), <i>Schema Therapy: A Practitioner’s Guide</i>. Arntz &amp; Jacob (2013), <i>Schema Therapy in Practice</i>.</p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const R=[["情緒的剥奪", "分離と拒絶", "理解や慰めが得られないという予期", "支援を求めず我慢する", "安心できる相手に小さなお願いをする", "気持ちを理解してもらえないと感じる|慰めを求めても無駄だと思う|困っても誰にも相談しない|自分の感情に関心を持つ人はいないと思う|必要な支援を言葉にしにくい|親しい人にも孤独を感じる"], ["見捨てられ・不安定", "分離と拒絶", "重要な関係が続かないという予期", "確認を繰り返す、先に距離を置く", "安全な関係で連絡の希望を伝える", "返信が遅いと関係が終わると思う|親しい人の態度の変化が怖い|別れを想像して不安になる|安心の確認を繰り返す|一人になることを恐れる|関係の安定を信じにくい"], ["不信・虐待", "分離と拒絶", "他者から傷つけられるという予期", "警戒、回避", "安全性を確認し段階的に信頼する", "親切に裏があると思う|秘密を悪用されると心配する|他人の意図を警戒する|弱みを見せにくい|人に頼ると危険だと感じる|境界を侵されると予期する"], ["社会的孤立", "分離と拒絶", "所属できないという感覚", "集団を避ける", "共通の関心を持つ場で短く交流する", "集団で浮いていると思う|自分だけ違うと感じる|所属感を持ちにくい|交流の前から諦める|共通点より違いが気になる|仲間に入ることをためらう"], ["欠陥・恥", "分離と拒絶", "自分には根本的な欠陥があるという信念", "隠す、自己批判", "行動の評価と人格の価値を分ける", "本当の自分を知られると嫌われると思う|褒め言葉を信じにくい|欠点を隠したい|失敗すると人格まで否定する|愛される資格がないと感じる|他人と比べて恥を感じる"], ["失敗", "自律性と達成", "達成できないという予期", "挑戦を避ける", "小さな課題を試し結果を記録する", "挑戦前から失敗を予想する|他人より能力が低いと思う|成功を偶然と考える|課題を避ける|成果を認めにくい|失敗を将来全体に広げて考える"], ["依存・無能", "自律性と達成", "自力で生活上の課題に対処できないという信念", "判断を委ねる", "低リスクな選択を自分で行う", "自分で判断するのが不安|日常の決定に助言が必要だと思う|新しい作業を一人で始めにくい|自分の判断を信じにくい|他人の許可を待つ|小さな問題も解決できないと思う"], ["危害や病気への脆弱性", "自律性と達成", "災害や病気などへの過大な脅威予期", "確認、回避", "現実的な備えと過剰な確認を区別する", "最悪の事態を想像する|危険が迫る感覚がある|不確実性が苦手|安全確認を繰り返す|身体の変化を過度に心配する|心配で活動を控える"], ["巻き込まれ・未発達の自己", "自律性と達成", "他者との心理的境界が曖昧になる", "希望を同一化する", "自分だけの好みを一つ選ぶ", "身近な人と自分の希望を区別しにくい|別々の意見に罪悪感がある|相手の感情に責任を感じる|自分の好みがわからない|一人の時間に不安がある|相手と違う選択をためらう"], ["服従", "他者志向", "拒絶や報復を避けるために欲求を抑える", "従う", "安全な場で小さな断りを練習する", "反対意見を言いにくい|怒られないように従う|嫌でも引き受ける|自分の希望を隠す|断ると報復されると感じる|不満をため込む"], ["自己犠牲", "他者志向", "他者の欲求を過度に優先する", "自分の休息を削る", "支援と自分の休息を両立する", "他人を優先して疲れる|休むと罪悪感がある|頼まれると無理をする|自分の必要を後回しにする|助けを受けるのが苦手|他者の苦痛を引き受けすぎる"], ["承認・評価希求", "他者志向", "自己価値が外部評価に左右される", "評価に合わせる", "評価と無関係な価値を選ぶ", "評価で自己価値が変わる|反応がないと不安になる|好みより評判を優先する|賞賛を求めすぎる|批判で自分の価値が揺らぐ|人に合わせて目標を変える"], ["否定・悲観", "過剰警戒と抑制", "否定的側面に注意が偏る", "心配を続ける", "良い点と悪い点を同時に記録する", "良い面より悪い面が気になる|成功しても次の問題を考える|楽観すると危険だと思う|悪い結果を予期する|小さな問題が頭から離れない|良い出来事を軽視する"], ["感情抑制", "過剰警戒と抑制", "感情表現を過度に抑える", "感情を隠す", "安全な範囲で感情を言語化する", "感情を見せるのを避ける|泣くことを恥じる|喜びも抑える|怒りを言葉にしにくい|感情より理屈だけを優先する|自然な反応を抑える"], ["厳格な基準", "過剰警戒と抑制", "過度に高い基準を満たす必要がある", "過労、完璧主義", "十分な水準を先に決める", "完璧でなければと思う|休息中も課題が気になる|達成しても満足しない|小さなミスが許せない|自分に厳しい規則を課す|楽しみより成果を優先する"], ["特権意識", "制約の障害", "相互性や制限を軽視する傾向", "要求を押し通す", "相手の必要と自分の必要を並べる", "自分には特別扱いが必要と思う|制限に強く反発する|相手の都合を考えず要求する|待つことを不公平と感じる|自分の希望を優先しすぎる|共通のルールを軽視する"], ["自制・自己規律の不足", "制約の障害", "不快感への耐性や衝動調整の困難", "課題を中断する", "短時間の課題と休憩を組み合わせる", "不快な課題をすぐやめる|衝動を調整しにくい|長期目標より目先を優先する|退屈に耐えにくい|予定を守るのが難しい|感情のまま行動する"], ["懲罰性", "過剰警戒と抑制", "誤りには厳しい罰が必要という信念", "非難、自己攻撃", "罰ではなく修復と学習を考える", "失敗には罰が必要と思う|事情を考慮しにくい|自分の誤りを許せない|他者のミスに厳しい|反省しても責め続ける|優しさは甘えだと思う"]];
+const W={"認知的再構成": ["自動思考・確信度", "支持する観察事実", "反証する観察事実", "別の説明", "均衡の取れた考え・再評価"], "ソクラテス式質問": ["何を事実と仮定しているか", "他の可能性は何か", "友人ならどう考えるか", "この信念の利点と代償", "検証可能な次の一歩"], "モード対話・文章版": ["現在の軽い困り事", "批判的な声を短く要約（強い暴言は再現しない）", "傷ついた側の感情と必要", "健康な大人による保護・現実的な応答"], "行動実験": ["予測と確信度", "安全で小さな実験（危険な相手には接触しない）", "観察する指標", "実際の結果（実施後）", "学びと次の計画"], "フラッシュカード": ["誘発状況", "スキーマによる解釈", "現実的で思いやりのある言葉", "安全な対処行動"], "セルフコンパッション": ["現在の苦しさ", "自分に必要な配慮", "友人に向けるような言葉", "今日できる小さなケア"], "安全な場所・グラウンディング": ["目を開けたまま確認できる安全な物や場所", "見えるもの・聞こえる音・足の感覚", "今選べる行動や頼れる人"], "境界線と欲求表現": ["自分の必要と相手の必要", "安全性の確認", "具体的なお願い・断り方", "無理なく実行できる範囲"]};
+
+const SITE_URL='https://blueskyasteroid-cmd.github.io/SCHEMA-LAB-Ver.2.0/';
+const SCALE=['','ほとんどない','少ない','ときどき','多い','非常に多い'];
+const SCALE_DESC=['','当てはまることはほぼない','たまに当てはまる','時々当てはまる','よく当てはまる','ほぼいつも当てはまる'];
+const TABS=[
+{label:'概要',en:'OVERVIEW',purpose:'この研究室の使い方と、現在の記録の状態を確認します。',time:'約2分'},
+{label:'108項目チェック',en:'108-ITEM CHECK',purpose:'過去4週間を振り返り、18のスキーマについて各6項目を1〜5で答えます。回答は自動で保存され、途中で離れても続きから再開できます。',time:'約10〜15分'},
+{label:'スキーマ辞典',en:'SCHEMA DICTIONARY',purpose:'18のスキーマの概念・対処の例・行動実験の候補を調べます。',time:'調べもの用'},
+{label:'モード観察',en:'MODE OBSERVATION',purpose:'今この瞬間に活性化しているモードと、満たされていない欲求を観察します。',time:'約5分'},
+{label:'心理技法',en:'TECHNIQUES',purpose:'8つの技法ワークシートから、今の困り事に合うものを選んで記録します。',time:'約5〜10分'},
+{label:'感情日記',en:'EMOTION DIARY',purpose:'出来事・感情・自動思考・対処を分けて記録し、反復パターンを見つけます。',time:'約5分'},
+{label:'ケース概念化',en:'CASE FORMULATION',purpose:'反復パターン・欲求・対処・強みを一枚に整理し、目標を立てます。',time:'約10分'},
+{label:'経過分析',en:'RESULTS & TRENDS',purpose:'記録したチェックの平均値・領域別平均・経時変化を確認します。臨床的な基準値はありません。',time:'確認用'},
+{label:'記録管理',en:'RECORDS',purpose:'保存した記録の確認・書き出し・読み込み・削除を行います。',time:'管理用'}
+];
+const TECH_PURPOSE={
+'認知的再構成':'自動思考を事実と分けて、均衡の取れた考えを作ります。',
+'ソクラテス式質問':'問いかけで仮定をほぐし、検証できる次の一歩を見つけます。',
+'モード対話・文章版':'批判的な声と傷ついた側の必要を分け、健康な大人の応答を書きます。',
+'行動実験':'小さく安全な実験で、予測が実際にどうなるか観察します。',
+'フラッシュカード':'誘発場面で読み返せる、現実的で思いやりのある言葉を作ります。',
+'セルフコンパッション':'自分に必要な配慮と、今日できる小さなケアを決めます。',
+'安全な場所・グラウンディング':'目を開けたまま感覚を確認し、今に注意を戻します。',
+'境界線と欲求表現':'自分の必要と相手の必要を並べ、具体的なお願いや断り方を作ります。'
+};
+const DOMAINS=[...new Set(R.map(r=>r[1]))];
+function domClass(g){return 'dom-'+DOMAINS.indexOf(g)}
+function code(j){return 'SCH-'+String(j+1).padStart(2,'0')}
+
+/* ---------- storage ---------- */
+let d={};
+try{d=JSON.parse(localStorage.getItem('schemaLab')||'{}')}catch(e){d={}}
+if(!d||typeof d!=='object'||Array.isArray(d))d={};
+function normItems(){
+const src=Array.isArray(d.items)?d.items:[];
+d.items=R.map((r,j)=>{
+const row=Array.isArray(src[j])?src[j]:[];
+return r[5].split('|').map((q,k)=>{
+const v=Number(row[k]);return (v>=1&&v<=5)?Math.round(v):0;
+});
+});
+}
+normItems();
+if(!Array.isArray(d.v2history))d.v2history=[];
+if(!Array.isArray(d.entries))d.entries=[];
+if(!d.drafts||typeof d.drafts!=='object')d.drafts={};
+if(!d.ui||typeof d.ui!=='object')d.ui={};
+function save(){
+try{localStorage.setItem('schemaLab',JSON.stringify(d));setSaveStatus();return true}
+catch(e){toast('保存できませんでした。ブラウザの空き容量を確認してください。');return false}
+}
+function setSaveStatus(){
+const s=document.querySelector('#saveStatus');
+if(s)s.innerHTML='記録は<b>この端末内のみ</b>に保存';
+}
+function markSaved(){
+const s=document.querySelector('#saveStatus');
+if(!s)return;
+const t=new Date();
+s.innerHTML='自動保存済み <b>'+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'</b>';
+clearTimeout(markSaved._t);markSaved._t=setTimeout(setSaveStatus,6000);
+}
+
+/* ---------- dom helpers ---------- */
+const main=document.querySelector('#main');
+function E(tag,cls,text){
+const e=document.createElement(tag);
+if(cls)e.className=cls;
+if(text!==undefined)e.textContent=text;
+return e;
+}
+function B(label,cls,fn){
+const b=E('button',cls||'btn',label);b.type='button';b.onclick=fn;return b;
+}
+function chip(text,cls){return E('span','chip '+(cls||''),text)}
+function domChip(g){const c=E('span','dom-chip '+domClass(g),g);return c}
+function panelHead(i,extraChips){
+const head=E('div','panel-head');
+head.append(E('div','module-code mono','MODULE '+String(i).padStart(2,'0')+' / '+TABS[i].en));
+const h=E('h2','',TABS[i].label);h.tabIndex=-1;h.id='pageTitle';head.append(h);
+head.append(E('p','purpose',TABS[i].purpose));
+const mc=E('div','meta-chips');
+mc.append(chip('目安：'+TABS[i].time,'teal'),chip('記録はこの端末内のみ'));
+(extraChips||[]).forEach(c=>mc.append(c));
+head.append(mc);
+return head;
+}
+function toast(msg){
+const t=document.querySelector('#toast');t.textContent=msg;t.classList.add('show');
+clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),3400);
+}
+function copyText(text,msg){
+const done=()=>toast(msg||'コピーしました。');
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+}else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+const ta=E('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+document.body.append(ta);ta.select();
+try{document.execCommand('copy');done()}catch(e){toast('コピーできませんでした。文面を選択してコピーしてください。')}
+ta.remove();
+}
+function fmtDate(iso){
+const dt=new Date(iso);
+if(isNaN(dt))return String(iso||'');
+return dt.getFullYear()+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+String(dt.getDate()).padStart(2,'0')+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
+}
+function fmtDay(iso){
+const dt=new Date(iso);if(isNaN(dt))return '';
+return dt.getFullYear()+'年'+(dt.getMonth()+1)+'月'+dt.getDate()+'日';
+}
+function schemaScore(row){
+if(!row||!row.every(v=>v>0))return null;
+return row.reduce((a,b)=>a+b,0)/row.length;
+}
+function currentScores(){return d.items.map(schemaScore)}
+function answeredCount(){return d.items.flat().filter(v=>v>0).length}
+function completedSchemas(){return d.items.filter(r=>r.every(v=>v>0)).length}
+function latestHistory(){return d.v2history.length?d.v2history[d.v2history.length-1]:null}
+function ranking(scores){
+return R.map((r,j)=>({j,name:r[0],domain:r[1],score:scores?scores[j]:null}))
+.sort((a,b)=>{
+if(a.score==null&&b.score==null)return a.j-b.j;
+if(a.score==null)return 1;
+if(b.score==null)return -1;
+return b.score-a.score||a.j-b.j;
+});
+}
+function domainAverages(scores){
+return DOMAINS.map(g=>{
+const vals=R.map((r,j)=>r[1]===g?scores[j]:null).filter(v=>v!=null);
+const total=R.filter(r=>r[1]===g).length;
+return {domain:g,avg:vals.length===total?vals.reduce((a,b)=>a+b,0)/vals.length:null,done:vals.length,total};
+});
+}
+function barRow(labelHtml,score,opts){
+opts=opts||{};
+const row=E('div','bar-row');
+const lab=E('div','bar-label');
+if(typeof labelHtml==='string')lab.textContent=labelHtml;else lab.append(labelHtml);
+if(opts.top){const t=E('span','top-tag','上位');lab.append(t)}
+row.append(lab);
+const track=E('div','bar-track');track.setAttribute('role','progressbar');
+track.setAttribute('aria-valuemin','1');track.setAttribute('aria-valuemax','5');
+track.setAttribute('aria-label',opts.aria||'');
+if(score!=null){
+track.setAttribute('aria-valuenow',score.toFixed(2));
+const fill=E('div','bar-fill');fill.style.width=((score/5)*100)+'%';track.append(fill);
+}
+row.append(track);
+const val=E('div','bar-val');
+if(score==null)val.textContent='未回答';
+else{const b=E('b','',score.toFixed(2));val.append(b,document.createTextNode(' / 5'))}
+row.append(val);
+return row;
+}
+
+/* ---------- X share ---------- */
+function xLogo(){
+const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','xlogo');s.setAttribute('aria-hidden','true');
+const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+p.setAttribute('d','M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20z');
+p.setAttribute('fill','currentColor');s.append(p);return s;
+}
+function xButton(label,getText){
+const b=E('button','btn x');b.type='button';b.append(xLogo(),document.createTextNode(label||'Xで共有'));
+b.onclick=()=>{
+const text=typeof getText==='function'?getText():getText;
+const url='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(SITE_URL);
+window.open(url,'_blank','noopener,noreferrer');
+};
+return b;
+}
+function weightedLen(text){
+let n=23; /* URL分 */
+for(const ch of text){
+const c=ch.codePointAt(0);
+n+=(c>=0x1100)?2:1;
+}
+return n;
+}
+function siteShareText(){
+return 'SCHEMA LAB（心理構造研究室）で自己観察の記録をしています。108項目チェックや感情日記を、端末内だけで記録できる自己理解ツールです。\n#SCHEMALAB #自己理解';
+}
+function schemaShareText(j){
+const r=R[j];
+return ''+r[0]+'（'+r[1]+'）\n'+r[2]+'\n行動実験の候補：'+r[4]+'\n#SCHEMALAB #自己理解';
+}
+function resultShareText(kind,scores,dateIso){
+const rank=ranking(scores).filter(x=>x.score!=null);
+const day=dateIso?fmtDay(dateIso):'';
+if(kind==='intro'||!rank.length)return siteShareText();
+if(kind==='names'){
+return 'SCHEMA LABで108項目チェックを記録しました'+(day?'（'+day+'）':'')+'。\n今の自分に目立ったテーマ：'+rank.slice(0,3).map(x=>x.name).join('、')+'\n診断ではなく、自己観察の記録です。\n#SCHEMALAB #自己理解';
+}
+return 'SCHEMA LABで108項目チェックを記録しました'+(day?'（'+day+'）':'')+'。\n'+rank.slice(0,3).map((x,i)=>(i+1)+'. '+x.name+' '+x.score.toFixed(2)+'/5').join('\n')+'\n診断ではなく、自己観察の記録です。\n#SCHEMALAB #自己理解';
+}
+function sharePanel(opts){
+/* opts: {title, templates:[{id,title,desc,text}], note} */
+const box=E('div','share-box');
+const h=E('h3');const xm=E('span','xmark');xm.append(xLogo());h.append(xm,document.createTextNode(opts.title));box.append(h);
+box.append(E('p','note',opts.note||'共有文は下のプレビューで確認・編集できます。ボタンを押すまで、Xへ何も送られません。'));
+const list=E('div','tpl-list');list.setAttribute('role','radiogroup');list.setAttribute('aria-label','共有文の種類');
+const ta=E('textarea','share-preview');ta.setAttribute('aria-label','共有文プレビュー（編集できます）');
+const count=E('div','char-count');
+function updateCount(){
+const n=weightedLen(ta.value);
+count.textContent='目安 '+n+' / 280（URL分を含む概算）';
+count.classList.toggle('over',n>280);
+}
+ta.addEventListener('input',updateCount);
+const groupName='tpl-'+Math.random().toString(36).slice(2,9);
+  opts.templates.forEach((t,idx)=>{
+const lab=E('label','tpl'+(idx===0?' sel':''));
+const radio=E('input');radio.type='radio';radio.name=groupName;radio.value=t.id;
+radio.checked=idx===0;
+radio.addEventListener('change',()=>{
+list.querySelectorAll('.tpl').forEach(x=>x.classList.remove('sel'));
+lab.classList.add('sel');ta.value=t.text;updateCount();
+});
+const body=E('span');body.append(E('span','tt',t.title),E('span','td',t.desc));
+body.querySelector('.td').style.display='block';
+lab.append(radio,body);list.append(lab);
+if(idx===0)ta.value=t.text;
+});
+box.append(list,ta,count);
+const row=E('div','btnrow');
+row.append(xButton('Xで共有する',()=>ta.value));
+row.append(B('文面をコピー','btn ghost',()=>copyText(ta.value+'\n'+SITE_URL,'共有文をコピーしました。')));
+box.append(row);
+updateCount();
+return box;
+}
+
+/* ---------- navigation ---------- */
+let currentPage=0;
+let pageCleanup=null;
+const nav=document.querySelector('#nav');
+nav.append(E('div','nav-title mono','LAB MODULES'));
+TABS.forEach((t,i)=>{
+const b=E('button','navbtn');b.type='button';b.dataset.page=i;
+const num=E('span','num mono',String(i).padStart(2,'0'));
+const wrap=E('span');wrap.append(E('span','lbl',t.label),E('span','en mono',t.en));
+b.append(num,wrap);
+b.onclick=()=>page(i);
+nav.append(b);
+});
+const topShare=document.querySelector('#topShareBtn');
+topShare.append(xLogo(),document.createTextNode('サイトを紹介'));
+topShare.onclick=()=>{
+window.open('https://x.com/intent/post?text='+encodeURIComponent(siteShareText())+'&url='+encodeURIComponent(SITE_URL),'_blank','noopener,noreferrer');
+};
+function page(i,opts){
+opts=opts||{};
+if(pageCleanup){try{pageCleanup()}catch(e){}pageCleanup=null}
+currentPage=i;
+nav.querySelectorAll('.navbtn').forEach(b=>{
+if(Number(b.dataset.page)===i)b.setAttribute('aria-current','page');
+else b.removeAttribute('aria-current');
+});
+main.replaceChildren();
+const panel=E('section','panel');
+panel.append(panelHead(i,opts.chips));
+main.append(panel);
+if(i===0)renderOverview(panel);
+else if(i===1)renderCheck(panel,opts);
+else if(i===2)renderDict(panel,opts);
+else if(i===3)renderWork(panel,'モード観察',['現在の状況','活性化したモード（複数可）：傷ついた子供／怒れる子供／衝動的な子供／規律不足の子供／幸せな子供／懲罰的な親／要求的な親／従順な降伏者／切り離された防衛者／自己慰撫者／過剰補償者／健康な大人','そのモードの役割・守ろうとしているもの','満たされていない欲求','健康な大人からの応答']);
+else if(i===4)renderTechniques(panel);
+else if(i===5)renderWork(panel,'感情日記',['観察できる出来事','感情・身体感覚','自動思考と確信度（0〜100）','活性化したスキーマとモード','対処（降伏・回避・過剰補償）','短期的な利点と長期的な代償','必要な支援と次の行動']);
+else if(i===6)renderWork(panel,'ケース概念化',['現在困っている反復パターン','形成背景の仮説（記憶を掘り起こす必要はありません）','中核的感情欲求','スキーマと誘発状況','モードの移り変わり','対処行動と維持要因','保護要因・強み・支援者','具体的な目標と見直し日']);
+else if(i===7)renderResults(panel,opts);
+else if(i===8)renderRecords(panel,opts);
+if(!opts.keepScroll)window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
+const h=document.querySelector('#pageTitle');
+if(h&&!opts.noFocus)h.focus({preventScroll:true});
+if(opts.after)opts.after();
+}
+
+/* ---------- overview ---------- */
+function renderOverview(panel){
+const ans=answeredCount(),last=latestHistory();
+const status=E('div','grid4');
+function stat(k,v,desc){
+const c=E('div','mini-card');c.append(E('div','k mono',k));
+const vv=E('div','v stat-v');vv.innerHTML=v;c.append(vv,E('div','d',desc));return c;
+}
+status.append(
+stat('CHECK DRAFT',ans+'<small> / 108項目</small>',ans===108?'全項目回答済みです。経過に記録できます。':ans>0?'途中まで回答済みです。続きから再開できます。':'まだ回答がありません。'),
+stat('LAST RECORD',last?fmtDay(last.date).replace('年','/').replace('月','/').replace('日',''):'—',last?'前回のチェック記録日です。':'経過への記録はまだありません。'),
+stat('ENTRIES',String(d.entries.length)+'<small> 件</small>','日記・観察・技法の記録件数です。'),
+stat('HISTORY',String(d.v2history.length)+'<small> 回</small>','経過分析に記録したチェックの回数です。')
+);
+panel.append(status);
+const cta=E('div','btnrow');
+cta.append(B(ans>0&&ans<108?'チェックの続きをする':ans===108?'チェックを確認して記録する':'108項目チェックを始める','btn primary',()=>page(1)));
+if(last)cta.append(B('前回の結果を見る','btn',()=>page(7)));
+cta.append(B('スキーマ辞典を見る','btn ghost',()=>page(2)));
+panel.append(cta);
+
+panel.append(E('h3','sec','研究室の進め方'));
+const steps=E('div','grid3');
+[['STEP 1 / 観察する','108項目チェックで、今の自分に目立つテーマを観察します。答えは自動保存され、1問ずつ大きく押せる表示も選べます。'],
+['STEP 2 / 記録する','感情日記・モード観察・心理技法で、出来事と対処を分けて記録します。下書きも自動保存されます。'],
+['STEP 3 / 比べる','経過分析で、記録ごとの変化を比べます。数値は診断ではなく、自己観察の手がかりです。']
+].forEach(s=>{const c=E('div','mini-card');c.append(E('div','k mono',s[0]),E('p','',s[1]));steps.append(c)});
+panel.append(steps);
+
+panel.append(E('h3','sec','基本の考え方'));
+const basics=E('div','grid3');
+[['スキーマ','持続的な認知・感情のパターンです。18のテーマに分けて観察します。'],
+['モード','現在活性化している状態です。同じ人でも場面によって切り替わります。'],
+['対処','スキーマへの対処は、降伏・回避・過剰補償に整理できます。']
+].forEach(s=>{const c=E('div','mini-card');c.append(E('div','k mono',s[0]),E('p','',s[1]));basics.append(c)});
+panel.append(basics);
+const needs=E('div','callout teal');
+needs.append(E('p','',''));
+needs.firstChild.append(E('b','','中核的感情欲求：'),document.createTextNode('安全な愛着、自律性と有能感、感情・欲求の表現、自発性と遊び、現実的な制限。'));
+panel.append(needs);
+const warn=E('div','callout');
+const wp=E('p');wp.append(E('b','','大切な注意：'),document.createTextNode('本システムは独自の自己観察ツールです。YSQ・SMIなどの標準化検査ではなく、診断や治療効果の判定はできません。'));
+warn.append(wp);panel.append(warn);
+
+panel.append(sharePanel({
+title:'Xでこの研究室を紹介する',
+note:'サイト紹介だけの文面です。あなたの回答や記録は含まれません。',
+templates:[{id:'intro',title:'サイト紹介',desc:'個人の記録を含まない紹介文です。',text:siteShareText()}]
+}));
+}
+
+/* ---------- check ---------- */
+function renderCheck(panel,opts){
+const intro=E('div','callout teal');
+intro.append(E('p','','過去4週間を振り返ってください。未回答は集計から除外され、全6項目に回答したスキーマだけ平均が表示されます。回答は選んだ瞬間に自動保存されます。'));
+panel.append(intro);
+
+const toolbar=E('div','check-toolbar');
+const row1=E('div','row1');
+const pct=E('span','pct mono','0%');
+const countText=E('span','note','');
+row1.append(pct,countText);
+const track=E('div','bar-track big-progress');track.setAttribute('role','progressbar');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','108');track.setAttribute('aria-label','回答の進み具合');
+const fill=E('div','bar-fill');track.append(fill);
+const chipsWrap=E('div','schema-chips');
+const modeToggle=E('div','mode-toggle');modeToggle.setAttribute('role','group');modeToggle.setAttribute('aria-label','表示方法');
+const listBtn=B('リスト表示','toggle-btn',()=>setMode('list'));
+const focusBtn=B('1問ずつ大きく表示','toggle-btn',()=>setMode('focus'));
+modeToggle.append(listBtn,focusBtn);
+const tools=E('div','btnrow');
+const nextBtn=B('次の未回答へ','btn small',gotoNextUnanswered);
+const openBtn=B('全て開く','btn ghost small',()=>{openSet=new Set(R.map((r,j)=>j));drawList()});
+const closeBtn=B('全て閉じる','btn ghost small',()=>{openSet=new Set();drawList()});
+const filterBtn=B('未完了だけ表示','toggle-btn',()=>{filterIncomplete=!filterIncomplete;filterBtn.setAttribute('aria-pressed',String(filterIncomplete));drawList()});
+filterBtn.setAttribute('aria-pressed','false');
+tools.append(nextBtn,openBtn,closeBtn,filterBtn);
+const legend=E('div','scale-legend');
+SCALE.slice(1).forEach((s,i)=>legend.append(E('span','',(i+1)+' '+s)));
+toolbar.append(row1,track,chipsWrap,modeToggle,tools,legend);
+panel.append(toolbar);
+
+const body=E('div');panel.append(body);
+const recordArea=E('div');panel.append(recordArea);
+
+let mode=d.ui.checkMode||(window.innerWidth<760?'focus':'list');
+let filterIncomplete=false;
+let openSet=new Set();
+const firstIncomplete=R.findIndex((r,j)=>!d.items[j].every(v=>v>0));
+openSet.add(firstIncomplete>=0?firstIncomplete:0);
+let focusFlat=firstUnansweredFlat();
+let autoNext=d.ui.autoNext!==false;
+
+function firstUnansweredFlat(){
+for(let j=0;j<R.length;j++)for(let k=0;k<6;k++)if(!d.items[j][k])return j*6+k;
+return 107;
+}
+function setMode(m){
+mode=m;d.ui.checkMode=m;save();
+listBtn.setAttribute('aria-pressed',String(m==='list'));
+focusBtn.setAttribute('aria-pressed',String(m==='focus'));
+tools.style.display=m==='list'?'':'none';
+if(m==='focus')drawFocus();else drawList();
+updateProgress();
+}
+function updateProgress(){
+const ans=answeredCount();
+pct.textContent=Math.round(ans/108*100)+'%';
+countText.textContent=ans+' / 108項目 回答済み ・ 完了スキーマ '+completedSchemas()+' / 18';
+fill.style.width=(ans/108*100)+'%';
+track.setAttribute('aria-valuenow',String(ans));
+chipsWrap.replaceChildren();
+R.forEach((r,j)=>{
+const n=d.items[j].filter(v=>v>0).length;
+const c=B(code(j)+' '+r[0]+' '+n+'/6','schip'+(n===6?' done':n>0?' part':''),()=>{
+if(mode==='focus'){focusFlat=j*6+Math.max(0,d.items[j].findIndex(v=>!v));drawFocus()}
+else{openSet.add(j);drawList();scrollToCard(j)}
+});
+c.setAttribute('aria-label',r[0]+' '+n+'項目回答済み');
+chipsWrap.append(c);
+});
+drawRecordArea();
+}
+function scrollToCard(j){
+const el=document.querySelector('#check-'+j);
+if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function gotoNextUnanswered(){
+const f=firstUnansweredFlat();
+if(answeredCount()===108){toast('全項目に回答済みです。下のボタンから経過に記録できます。');recordArea.scrollIntoView({behavior:'smooth'});return}
+if(mode==='focus'){focusFlat=f;drawFocus()}
+else{openSet.add(Math.floor(f/6));drawList();scrollToCard(Math.floor(f/6));
+setTimeout(()=>{const el=document.querySelector('#q-'+f+' input:checked, #q-'+f+' input');if(el)el.focus({preventScroll:true})},350);}
+}
+function setAnswer(j,k,v,after){
+d.items[j][k]=v;
+if(save())markSaved();
+updateProgress();
+if(after)after();
+}
+
+/* --- list mode --- */
+function drawList(){
+body.replaceChildren();
+R.forEach((r,j)=>{
+const n=d.items[j].filter(v=>v>0).length;
+if(filterIncomplete&&n===6)return;
+const card=E('section','spec');card.id='check-'+j;
+const head=E('button','check-head');head.type='button';
+head.setAttribute('aria-expanded',String(openSet.has(j)));
+head.append(E('span','spec-code mono',code(j)),E('span','t',r[0]),domChip(r[1]));
+const badge=chip(n===6?'完了 6/6':n+'/6 回答',n===6?'done':n>0?'amber':'');
+head.append(badge,E('span','caret',openSet.has(j)?'閉じる ▲':'開く ▼'));
+head.onclick=()=>{openSet.has(j)?openSet.delete(j):openSet.add(j);drawList()};
+card.append(head);
+if(openSet.has(j)){
+const qs=r[5].split('|');
+qs.forEach((q,k)=>{
+const fs=E('fieldset','q');fs.id='q-'+(j*6+k);
+const lg=E('legend');lg.append(E('span','qn mono','Q'+String(j*6+k+1).padStart(3,'0')),document.createTextNode(q));
+fs.append(lg);
+const scale=E('div','scale');
+for(let v=1;v<=5;v++){
+const lab=E('label','scale-opt'+(d.items[j][k]===v?' sel':''));
+const input=E('input');input.type='radio';input.name='q'+j+'-'+k;input.value=v;
+input.checked=d.items[j][k]===v;
+input.setAttribute('aria-label',v+' '+SCALE[v]);
+input.addEventListener('change',()=>{
+scale.querySelectorAll('.scale-opt').forEach(x=>x.classList.remove('sel'));
+lab.classList.add('sel');setAnswer(j,k,v);
+badge.textContent=(d.items[j].filter(x=>x>0).length===6?'完了 6/6':d.items[j].filter(x=>x>0).length+'/6 回答');
+clearBtn.style.display='';
+});
+const box=E('span','box');box.append(E('span','n mono',String(v)),E('span','l',SCALE[v]));
+lab.append(input,box);scale.append(lab);
+}
+fs.append(scale);
+const clearWrap=E('div','clearwrap');
+const clearBtn=B('未回答に戻す','clear-btn',()=>{
+d.items[j][k]=0;save();markSaved();
+scale.querySelectorAll('input').forEach(x=>x.checked=false);
+scale.querySelectorAll('.scale-opt').forEach(x=>x.classList.remove('sel'));
+clearBtn.style.display='none';updateProgress();
+});
+clearBtn.style.display=d.items[j][k]?'':'none';
+clearWrap.append(clearBtn);fs.append(clearWrap);
+card.append(fs);
+});
+}
+body.append(card);
+});
+if(filterIncomplete&&completedSchemas()===18){
+body.append(E('div','empty-state',''));
+body.lastChild.append(E('div','big','全スキーマ完了しています'),E('p','','下のボタンから経過に記録できます。'));
+}
+}
+
+/* --- focus mode --- */
+function drawFocus(){
+body.replaceChildren();
+if(answeredCount()===108&&focusFlat>=108){
+const done=E('div','focus-card');const db=E('div','focus-body');
+db.append(E('div','focus-qnum mono','CHECK COMPLETE'),E('div','focus-qtext','108項目すべてに回答しました。'));
+db.append(E('p','','下の「経過に記録する」から、今回の結果を保存できます。回答を見直すときはリスト表示に切り替えてください。'));
+const nav=E('div','focus-nav');
+nav.append(B('最後の質問に戻る','btn ghost',()=>{focusFlat=107;drawFocus()}),B('リスト表示で見直す','btn',()=>setMode('list')));
+db.append(nav);done.append(db);body.append(done);return;
+}
+focusFlat=Math.min(107,Math.max(0,focusFlat));
+const j=Math.floor(focusFlat/6),k=focusFlat%6;
+const r=R[j],q=r[5].split('|')[k];
+const card=E('section','focus-card');
+const strip=E('div','spec-strip');
+strip.append(E('span','spec-code mono',code(j)),E('span','',r[0]),domChip(r[1]));
+const nInSchema=d.items[j].filter(v=>v>0).length;
+strip.append(chip('このテーマ '+nInSchema+'/6',nInSchema===6?'done':''));
+    strip.append(chip('全体 '+answeredCount()+'/108','teal'));
+card.append(strip);
+const fb=E('div','focus-body');
+fb.append(E('div','focus-qnum mono','QUESTION '+(focusFlat+1)+' / 108 ・ このテーマの '+(k+1)+' / 6 問目'));
+fb.append(E('div','focus-qtext',q));
+const opts=E('div','focus-opts');opts.setAttribute('role','radiogroup');opts.setAttribute('aria-label','回答を選ぶ');
+for(let v=1;v<=5;v++){
+const b=E('button','focus-opt'+(d.items[j][k]===v?' sel':''));b.type='button';
+b.setAttribute('role','radio');b.setAttribute('aria-checked',String(d.items[j][k]===v));
+const fn=E('span','fn mono',String(v));
+const fl=E('span','fl',SCALE[v]);fl.append(E('span','fd',SCALE_DESC[v]));
+b.append(fn,fl);
+if(d.items[j][k]===v)b.append(E('span','check','✓'));
+b.onclick=()=>{
+setAnswer(j,k,v,()=>{
+opts.querySelectorAll('.focus-opt').forEach(x=>x.classList.remove('sel'));
+b.classList.add('sel');
+if(autoNext){
+setTimeout(()=>{
+if(answeredCount()===108){focusFlat=108}
+else focusFlat=Math.min(107,focusFlat+1);
+drawFocus();
+},240);
+}else drawFocus();
+});
+};
+opts.append(b);
+}
+fb.append(opts);
+const dots=E('div','focus-dots');dots.setAttribute('aria-hidden','true');
+for(let x=0;x<6;x++){
+const s=E('span',x===k?'cur':d.items[j][x]?'ans':'');
+if(x===k&&d.items[j][x])s.classList.add('ans');
+dots.append(s);
+}
+fb.append(dots);
+const nav=E('div','focus-nav');
+nav.append(B('← 前の質問','btn ghost',()=>{focusFlat=Math.max(0,focusFlat-1);drawFocus()}));
+if(d.items[j][k])nav.append(B('未回答に戻す','btn ghost',()=>setAnswer(j,k,0,drawFocus)));
+nav.append(B('未回答のまま次へ →','btn',()=>{focusFlat=Math.min(107,focusFlat+1);if(answeredCount()===108)focusFlat=108;drawFocus()}));
+fb.append(nav);
+const autoRow=E('div','btnrow');
+const autoBtn=B(autoNext?'答えたら自動で次へ：オン':'答えたら自動で次へ：オフ','toggle-btn',()=>{
+autoNext=!autoNext;d.ui.autoNext=autoNext;save();drawFocus();
+});
+autoBtn.setAttribute('aria-pressed',String(autoNext));
+autoRow.append(autoBtn);
+fb.append(autoRow);
+fb.append(E('p','kbd-hint','キーボード：1〜5で回答、← → で前後の質問へ移動できます。'));
+card.append(fb);body.append(card);
+}
+function onKey(e){
+if(mode!=='focus')return;
+const tag=(document.activeElement&&document.activeElement.tagName)||'';
+if(tag==='TEXTAREA'||tag==='INPUT'||tag==='SELECT')return;
+if(e.key>='1'&&e.key<='5'){
+const j=Math.floor(focusFlat/6),k=focusFlat%6;
+setAnswer(j,k,Number(e.key),()=>{
+if(autoNext){focusFlat=answeredCount()===108?108:Math.min(107,focusFlat+1)}
+drawFocus();
+});
+}else if(e.key==='ArrowRight'){focusFlat=Math.min(107,focusFlat+1);drawFocus()}
+else if(e.key==='ArrowLeft'){focusFlat=Math.max(0,focusFlat-1);drawFocus()}
+}
+document.addEventListener('keydown',onKey);
+pageCleanup=()=>document.removeEventListener('keydown',onKey);
+
+/* --- record area --- */
+function drawRecordArea(){
+recordArea.replaceChildren();
+const ans=answeredCount(),done=completedSchemas();
+const box=E('div','callout '+(done>0?'teal':''));
+const p=E('p');
+p.append(E('b','','経過への記録：'),document.createTextNode(
+done===18?'全18スキーマが完了しています。今回の結果を経過に記録できます。':
+done>0?done+' / 18スキーマが完了しています。未完了のスキーマは「未回答」として記録されます。':
+'まだ完了したスキーマがありません。1つのテーマの6項目に答えると、そのテーマの平均が記録できます。'));
+box.append(p);
+const row=E('div','btnrow');
+const recBtn=B('集計して経過に記録する','btn primary',showRecordConfirm);
+recBtn.disabled=done===0;
+row.append(recBtn);
+if(ans>0)row.append(B('回答をすべて未回答に戻す','btn danger',()=>{
+if(confirm('108項目の回答をすべて未回答に戻しますか？\n経過に記録済みの結果は消えません。')){
+d.items=R.map(r=>r[5].split('|').map(()=>0));save();markSaved();
+focusFlat=0;updateProgress();if(mode==='focus')drawFocus();else drawList();
+toast('回答を未回答に戻しました。');
+}
+}));
+box.append(row);
+recordArea.append(box);
+}
+function showRecordConfirm(){
+recordArea.querySelectorAll('.confirm-panel').forEach(x=>x.remove());
+const scores=currentScores();
+const incomplete=R.map((r,j)=>({r,j})).filter(x=>scores[x.j]==null);
+const cp=E('div','confirm-panel');
+cp.append(E('h3','','この内容で経過に記録しますか？'));
+cp.append(E('p','','完了スキーマ：'+completedSchemas()+' / 18（'+answeredCount()+' / 108項目）'));
+if(incomplete.length){
+cp.append(E('p','','未完了のテーマ（平均は「未回答」として記録されます）：'));
+const chips=E('div','schema-chips');
+incomplete.forEach(x=>{
+chips.append(B(code(x.j)+' '+x.r[0],'schip part',()=>{
+if(mode==='focus'){focusFlat=x.j*6+Math.max(0,d.items[x.j].findIndex(v=>!v));drawFocus()}
+else{openSet.add(x.j);drawList();scrollToCard(x.j)}
+}));
+});
+cp.append(chips);
+}
+const top=ranking(scores).filter(x=>x.score!=null).slice(0,3);
+if(top.length)cp.append(E('p','','今回目立つテーマ：'+top.map(x=>x.name+' '+x.score.toFixed(2)).join('、')));
+const row=E('div','btnrow');
+row.append(B('このまま記録する','btn primary',()=>{
+d.v2history=[...(d.v2history||[]),{date:new Date().toISOString(),scores:currentScores(),items:JSON.parse(JSON.stringify(d.items))}];
+if(save()){toast('経過に記録しました。');page(7,{justRecorded:true})}
+}));
+row.append(B('回答に戻る','btn ghost',()=>cp.remove()));
+cp.append(row);
+recordArea.append(cp);
+cp.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+setMode(mode);
+if(opts&&opts.focusSchema!=null){
+const j=opts.focusSchema;
+if(mode==='focus'){focusFlat=j*6+Math.max(0,d.items[j].findIndex(v=>!v));drawFocus()}
+else{openSet.add(j);drawList();setTimeout(()=>scrollToCard(j),80)}
+}
+}
+
+/* ---------- dictionary ---------- */
+function renderDict(panel,opts){
+  const tools=E('div','rec-tools');
+  const search=E('input');search.type='search';search.placeholder='テーマ名・言葉で検索（例：恥、孤立、完璧）';
+  search.setAttribute('aria-label','スキーマ辞典を検索');
+  tools.append(search);
+  panel.append(tools);
+  const filters=E('div','schema-chips');filters.setAttribute('role','group');filters.setAttribute('aria-label','領域で絞り込む');
+  let domainFilter='';
+  const allBtn=B('すべての領域','toggle-btn',()=>{domainFilter='';refreshFilters();draw()});
+  allBtn.setAttribute('aria-pressed','true');
+  filters.append(allBtn);
+  DOMAINS.forEach(g=>{
+    const b=B(g,'toggle-btn',()=>{domainFilter=g;refreshFilters();draw()});
+    b.setAttribute('aria-pressed','false');b.dataset.domain=g;filters.append(b);
+  });
+  function refreshFilters(){
+    filters.querySelectorAll('.toggle-btn').forEach(b=>{
+      const on=(b.dataset.domain||'')===domainFilter;
+      b.setAttribute('aria-pressed',String(on));
+    });
+  }
+  panel.append(filters);
+  const count=E('p','note','');panel.append(count);
+  const grid=E('div');panel.append(grid);
+  const scores=currentScores();
+  function draw(){
+    const q=search.value.trim();
+    grid.replaceChildren();
+    let shown=0;
+    R.forEach((r,j)=>{
+      if(domainFilter&&r[1]!==domainFilter)return;
+      const hay=(r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+r[4]+' '+r[5]).toLowerCase();
+      if(q&&!hay.includes(q.toLowerCase()))return;
+      shown++;
+      const card=E('article','spec');card.id='dict-'+j;
+      if(opts&&opts.highlight===j)card.classList.add('highlight');
+      const strip=E('div','spec-strip');
+      strip.append(E('span','spec-code mono',code(j)),domChip(r[1]));
+      if(scores[j]!=null)strip.append(chip('現在の回答の平均 '+scores[j].toFixed(2)+' / 5','teal'));
+      else if(d.items[j].some(v=>v>0))strip.append(chip('回答途中 '+d.items[j].filter(v=>v>0).length+'/6','amber'));
+      card.append(strip);
+      const bodyEl=E('div','spec-body');
+      bodyEl.append(E('h3','',r[0]));
+      const dl=E('dl','kv');
+      [['CONCEPT','概念',r[2]],['COPING','対処の例',r[3]],['EXPERIMENT','行動実験の候補',r[4]]].forEach(x=>{
+        dl.append(E('dt','mono',x[0]),E('dd','',x[2]));
+      });
+      bodyEl.append(dl);
+      bodyEl.append(E('p','note','形成背景は個人によって異なり、この傾向だけから過去の体験を推定できません。'));
+      const acts=E('div','spec-actions');
+      acts.append(B('このテーマをチェックする','btn small',()=>page(1,{focusSchema:j})));
+      acts.append(xButton('辞典をXで共有',()=>schemaShareText(j)));
+      acts.append(B('説明をコピー','btn ghost small',()=>copyText(schemaShareText(j)+'\n'+SITE_URL,'「'+r[0]+'」の説明をコピーしました。')));
+      bodyEl.append(acts);
+      card.append(bodyEl);
+      grid.append(card);
+    });
+    count.textContent=shown+' / 18テーマを表示中';
+    if(!shown){
+      const es=E('div','empty-state');
+      es.append(E('div','big','見つかりませんでした'),E('p','','検索の言葉を短くするか、領域の絞り込みを外してみてください。'));
+      grid.append(es);
+    }
+  }
+  search.addEventListener('input',draw);
+  draw();
+  if(opts&&opts.highlight!=null){
+    setTimeout(()=>{
+      const el=document.querySelector('#dict-'+opts.highlight);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    },80);
+  }
+}
+
+/* ---------- work sheets (diary / observation / techniques) ---------- */
+function renderWork(panel,type,qs,opts){
+  opts=opts||{};
+  const safety=E('div','callout');
+  const sp=E('p');
+  sp.append(E('b','','安全のための注意：'),document.createTextNode('現在の出来事を対象にしてください。苦痛が強い場合は中断し、安全な場所で周囲の物や足裏の感覚を確認してください。下書きは自動保存されるので、途中で離れても大丈夫です。'));
+  safety.append(sp);
+  const safetyRow=E('div','btnrow');
+  safetyRow.append(B('グラウンディングを開く','btn small',()=>renderTechniqueInto(panel,'安全な場所・グラウンディング')));
+  safety.append(safetyRow);
+  panel.append(safety);
+
+  const draft=d.drafts[type]||null;
+  if(draft&&(draft.fields.some(v=>v.trim())||draft.before!=='未評価'||draft.after!=='未評価')){
+    const dn=E('div','callout teal');
+    dn.append(E('p','','前回の下書きを復元しました（'+fmtDate(draft.updated||'')+'）。続きから書けます。'));
+    panel.append(dn);
+  }
+
+  function distressField(labelText,initial){
+    const wrap=E('div','field');
+    const lab=E('span','flabel',labelText);lab.id='lab-'+Math.random().toString(36).slice(2,8);
+    const row=E('div','distress');
+    const range=E('input');range.type='range';range.min='0';range.max='10';range.step='1';
+    range.setAttribute('aria-labelledby',lab.id);
+    const dv=E('span','dv mono','未評価');
+    const toggle=B('未評価','toggle-btn',()=>setUneval(!uneval));
+    let uneval=true;
+    function setUneval(u){
+      uneval=u;
+      toggle.setAttribute('aria-pressed',String(u));
+      range.disabled=u;
+      dv.textContent=u?'未評価':range.value+' / 10';
+    }
+    range.addEventListener('input',()=>{dv.textContent=range.value+' / 10';scheduleDraft()});
+    toggle.addEventListener('click',scheduleDraft);
+    if(initial&&initial!=='未評価'&&initial!==''&&initial!=null){range.value=initial;setUneval(false)}
+    else{range.value='5';setUneval(true)}
+    row.append(range,dv,toggle);
+    wrap.append(lab,row,E('p','hint','0＝まったく苦痛がない、10＝とても強い苦痛。分からなければ「未評価」のままで大丈夫です。'));
+    wrap._get=()=>uneval?'未評価':String(range.value);
+    return wrap;
+  }
+
+  const before=distressField('開始時の苦痛（0〜10、任意）',draft?draft.before:null);
+  panel.append(before);
+  const fields=qs.map((q,idx)=>{
+    const wrap=E('div','field');
+    const id='f-'+idx+'-'+Math.random().toString(36).slice(2,6);
+    const lab=E('label','',q);lab.htmlFor=id;
+    const ta=E('textarea');ta.id=id;ta.placeholder='短くて大丈夫です。観察できたことだけ書いてください（空欄でも保存できます）';
+    if(draft&&draft.fields[idx])ta.value=draft.fields[idx];
+    ta.addEventListener('input',scheduleDraft);
+    wrap.append(lab,ta);
+    wrap._ta=ta;
+    return wrap;
+  });
+  fields.forEach(f=>panel.append(f));
+  const after=distressField('終了時の苦痛（0〜10、任意）',draft?draft.after:null);
+  panel.append(after);
+
+  const actions=E('div','sticky-actions');
+  const status=E('span','draft-note','下書きは自動保存されます');
+  let draftTimer=null;
+  function collectDraft(){
+    return {before:before._get(),after:after._get(),fields:fields.map(f=>f._ta.value),updated:new Date().toISOString()};
+  }
+  function scheduleDraft(){
+    status.textContent='下書きを保存中…';
+    clearTimeout(draftTimer);
+    draftTimer=setTimeout(()=>{
+      d.drafts[type]=collectDraft();
+      if(save()){markSaved();status.textContent='下書き保存済み '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}
+    },450);
+  }
+  const saveBtn=B('記録を保存','btn primary',()=>{
+    const vals=fields.map(f=>f._ta.value);
+    if(vals.every(v=>!v.trim())&&before._get()==='未評価'&&after._get()==='未評価'){
+      if(!confirm('内容が空です。このまま保存しますか？'))return;
+    }
+    d.entries=[...(d.entries||[]),{
+      date:new Date().toLocaleString('ja-JP'),type,
+      answers:[['開始時の苦痛',before._get()],...qs.map((q,j)=>[q,vals[j]]),['終了時の苦痛',after._get()]]
+    }];
+    delete d.drafts[type];
+    if(save()){toast('「'+type+'」の記録を保存しました。');page(8,{justSaved:type})}
+  });
+  const clearBtn=B('下書きを消す','btn ghost',()=>{
+    if(confirm('この下書きを消しますか？保存済みの記録は消えません。')){
+      delete d.drafts[type];save();
+      fields.forEach(f=>f._ta.value='');
+      status.textContent='下書きを消しました';
+      toast('下書きを消しました。');
+    }
+  });
+  const backBtn=B(opts.backLabel||'概要に戻る','btn ghost',()=>page(opts.backPage!=null?opts.backPage:0));
+  actions.append(saveBtn,clearBtn,backBtn,status);
+  panel.append(actions);
+}
+function renderTechniqueInto(panel,name){
+  panel.replaceChildren();
+  panel.append(panelHead(4));
+  const back=E('div','btnrow');
+  back.append(B('← 技法一覧に戻る','btn ghost',()=>page(4)));
+  panel.append(back);
+  const h=E('h3','sec',name);panel.append(h);
+  panel.append(E('p','note',TECH_PURPOSE[name]||''));
+  renderWork(panel,name,W[name],{backLabel:'技法一覧に戻る',backPage:4});
+  window.scrollTo({top:0});
+}
+function renderTechniques(panel){
+  panel.append(E('p','','今の困り事に近いものを1つ選んでください。どの技法も、現在の軽い〜中程度の困り事を対象にし、強い苦痛があるときは中断して安全を優先してください。'));
+  const grid=E('div','grid2');
+  Object.keys(W).forEach(name=>{
+    const card=E('div','mini-card');
+    card.append(E('div','k mono','TECHNIQUE'));
+    const t=E('div','v');t.style.fontSize='18px';t.textContent=name;card.append(t);
+    card.append(E('p','d',TECH_PURPOSE[name]||''));
+    const meta=E('div','meta-chips');meta.append(chip('質問 '+W[name].length+'項目'));
+    if(d.drafts[name])meta.append(chip('下書きあり','amber'));
+    card.append(meta);
+    const row=E('div','btnrow');
+    row.append(B('この技法を始める','btn small',()=>renderTechniqueInto(panel,name)));
+    card.append(row);
+    grid.append(card);
+  });
+  panel.append(grid);
+  const entriesOfTech=d.entries.filter(e=>W[e.type]);
+  if(entriesOfTech.length){
+    panel.append(E('h3','sec','最近の技法の記録'));
+    entriesOfTech.slice(-3).reverse().forEach(e=>{
+      const c=E('div','mini-card');c.append(E('div','k mono',e.date),E('p','',''+e.type));
+      const row=E('div','btnrow');row.append(B('記録管理で見る','btn ghost small',()=>page(8)));
+      c.append(row);panel.append(c);
+    });
+  }
+}
+
+/* ---------- results ---------- */
+function summaryText(scores,dateIso){
+const rank=ranking(scores);
+const lines=['SCHEMA LAB 自己観察サマリー'+(dateIso?'（'+fmtDay(dateIso)+'記録）':'')];
+lines.push('※独自項目の平均値です。診断・重症度判定ではありません。');
+lines.push('');
+lines.push('');
+rank.filter(x=>x.score!=null).slice(0,5).forEach((x,i)=>lines.push((i+1)+'. '+x.name+'（'+x.domain+'）'+x.score.toFixed(2)+' / 5'));
+lines.push('');
+lines.push('');
+domainAverages(scores).forEach(x=>lines.push(x.domain+'：'+(x.avg==null?'未回答（'+x.done+'/'+x.total+'完了）':x.avg.toFixed(2)+' / 5')));
+lines.push('');
+lines.push('');
+rank.forEach(x=>lines.push(x.name+'：'+(x.score==null?'未回答':x.score.toFixed(2)+' / 5')));
+lines.push('');
+lines.push(SITE_URL);
+return lines.join('\n');
+}
+function trendChart(history,schemaIdx){
+const pts=history.map((h,i)=>({i,date:h.date,v:h.scores?h.scores[schemaIdx]:null})).filter(p=>p.v!=null);
+const wrap=E('div','chart-wrap');
+if(!pts.length){wrap.append(E('p','note','このテーマの記録はまだありません。'));return wrap}
+const NS='http://www.w3.org/2000/svg';
+const Wd=640,Ht=230,padL=38,padR=16,padT=26,padB=34;
+const svg=document.createElementNS(NS,'svg');
+svg.setAttribute('viewBox','0 0 '+Wd+' '+Ht);
+svg.setAttribute('role','img');
+svg.setAttribute('aria-label',R[schemaIdx][0]+'の経時変化グラフ');
+function line(x1,y1,x2,y2,stroke,w){
+const l=document.createElementNS(NS,'line');
+l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+l.setAttribute('stroke',stroke);l.setAttribute('stroke-width',w||1);svg.append(l);return l;
+}
+function text(x,y,str,anchor,size,fill){
+const t=document.createElementNS(NS,'text');
+t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',anchor||'middle');
+t.setAttribute('font-size',size||11);t.setAttribute('fill',fill||'#5b6b7a');t.textContent=str;svg.append(t);return t;
+}
+const yFor=v=>padT+(5-v)/4*(Ht-padT-padB);
+const xFor=idx=>pts.length===1?(padL+(Wd-padL-padR)/2):padL+idx/(pts.length-1)*(Wd-padL-padR);
+for(let v=1;v<=5;v++){
+line(padL,yFor(v),Wd-padR,yFor(v),'#e3e9e5',1);
+text(padL-8,yFor(v)+4,String(v),'end',11);
+}
+if(pts.length>1){
+const pl=document.createElementNS(NS,'polyline');
+pl.setAttribute('points',pts.map((p,i)=>xFor(i)+','+yFor(p.v)).join(' '));
+pl.setAttribute('fill','none');pl.setAttribute('stroke','#0b6b5d');pl.setAttribute('stroke-width','2.5');
+pl.setAttribute('stroke-linejoin','round');svg.append(pl);
+}
+pts.forEach((p,i)=>{
+const c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',xFor(i));c.setAttribute('cy',yFor(p.v));c.setAttribute('r','5');
+c.setAttribute('fill','#0b6b5d');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2');
+const title=document.createElementNS(NS,'title');title.textContent=fmtDate(p.date)+'：'+p.v.toFixed(2);
+c.append(title);svg.append(c);
+text(xFor(i),p.v>=4.7?yFor(p.v)+20:yFor(p.v)-11,p.v.toFixed(2),'middle',11,'#084f44');
+const dstr=fmtDay(p.date).replace('年','/').replace('月','/').replace('日','');
+text(xFor(i),Ht-12,dstr,'middle',10.5);
+});
+wrap.append(svg);
+if(pts.length===1)wrap.append(E('p','note','記録が1回だけなので、線はまだ引けません。次回の記録で変化が見えるようになります。'));
+return wrap;
+}
+function renderResults(panel,opts){
+const last=latestHistory();
+if(opts&&opts.justRecorded){
+const c=E('div','callout teal');
+c.append(E('p','','今回のチェックを経過に記録しました。おつかれさまでした。下の共有パネルから、記録を含めるかどうかを選んでXへ共有できます。'));
+panel.append(c);
+}
+if(!last){
+const es=E('div','empty-state');
+es.append(E('div','big','まだ経過の記録がありません'));
+const ans=answeredCount();
+es.append(E('p','',ans>0?'回答中の下書きが '+ans+' / 108項目あります。チェック画面で「集計して経過に記録する」を押すと、ここに結果が表示されます。':'108項目チェックに答えて「集計して経過に記録する」を押すと、ここに結果が表示されます。'));
+const row=E('div','btnrow');row.style.justifyContent='center';
+row.append(B(ans>0?'チェックの続きをする':'チェックを始める','btn primary',()=>page(1)));
+es.append(row);panel.append(es);
+return;
+}
+const scores=last.scores||[];
+const doneCount=scores.filter(v=>v!=null).length;
+const meta=E('div','meta-chips');
+meta.append(chip('記録日 '+fmtDate(last.date),'teal'),chip('完了 '+doneCount+' / 18テーマ'),chip('記録回数 '+d.v2history.length+'回'));
+panel.append(meta);
+panel.append(E('p','note','独自項目の平均値です。臨床的な基準値や重症度区分はありません。数値の高さだけで自分を評価せず、辞典の「行動実験の候補」と合わせて小さな観察に使ってください。'));
+const cur=currentScores();
+const differs=cur.some((v,j)=>v!=null&&scores[j]!=null&&Math.abs(v-scores[j])>0.001)||cur.some((v,j)=>v!=null&&scores[j]==null);
+if(differs){
+const c=E('div','callout');
+c.append(E('p','','現在の回答（下書き）は、前回の記録と異なっています。チェック画面で「集計して経過に記録する」を押すと、新しい記録として追加されます。'));
+const row=E('div','btnrow');row.append(B('チェック画面で記録する','btn small',()=>page(1)));
+c.append(row);panel.append(c);
+}
+
+const rank=ranking(scores);
+const top=rank.filter(x=>x.score!=null).slice(0,3);
+if(top.length){
+panel.append(E('h3','sec','今回目立つテーマ（上位'+top.length+'件）'));
+const grid=E('div','grid3');
+top.forEach((x,i)=>{
+const r=R[x.j];
+const card=E('div','spec');card.style.marginBottom='0';
+const strip=E('div','spec-strip');
+strip.append(E('span','spec-code mono',code(x.j)),domChip(x.domain),chip((i+1)+'位','teal'));
+card.append(strip);
+const b=E('div','spec-body');
+b.append(E('h3','',x.name));
+b.append(barRow('平均',x.score,{aria:x.name+'の平均'}));
+b.append(E('p','note',r[2]));
+const exp=E('p');exp.append(E('b','','行動実験の候補：'),document.createTextNode(r[4]));b.append(exp);
+const acts=E('div','spec-actions');
+acts.append(B('辞典で詳しく見る','btn small',()=>page(2,{highlight:x.j})));
+acts.append(B('行動実験を記録する','btn ghost small',()=>renderTechniqueInto(panel,'行動実験')));
+b.append(acts);card.append(b);grid.append(card);
+});
+panel.append(grid);
+}
+
+panel.append(E('h3','sec','全テーマの順位（高い順）'));
+const list=E('div');
+rank.forEach((x,i)=>{
+const a=E('a','',x.name);a.href='#';a.onclick=e=>{e.preventDefault();page(2,{highlight:x.j})};
+list.append(barRow(a,x.score,{top:i<3&&x.score!=null,aria:x.name}));
+});
+panel.append(list);
+
+panel.append(E('h3','sec','領域別平均'));
+panel.append(E('p','note','領域内の全テーマが回答済みの場合のみ平均を表示します。'));
+const dlist=E('div');
+domainAverages(scores).forEach(x=>{
+dlist.append(barRow(x.domain,x.avg,{aria:x.domain+'の平均'}));
+if(x.avg==null){
+const n=E('p','note','　'+x.domain+'は '+x.done+' / '+x.total+'テーマ完了です。');n.style.margin='0 0 4px';dlist.append(n);
+}
+});
+panel.append(dlist);
+
+panel.append(E('h3','sec','経時比較'));
+const selWrap=E('div','field');
+const selLab=E('label','','テーマを選ぶ');selLab.htmlFor='trendSel';
+const sel=E('select');sel.id='trendSel';
+R.forEach((r,j)=>sel.add(new Option(code(j)+' '+r[0],j)));
+sel.value=String(top.length?top[0].j:0);
+selWrap.append(selLab,sel);panel.append(selWrap);
+const chartArea=E('div');panel.append(chartArea);
+function drawTrend(){
+chartArea.replaceChildren();
+const j=Number(sel.value);
+chartArea.append(trendChart(d.v2history,j));
+const table=E('table','trend');
+const thead=E('tr');['記録日時','平均'].forEach(h=>thead.append(E('th','',h)));table.append(thead);
+[...d.v2history].reverse().forEach(h=>{
+const tr=E('tr');
+tr.append(E('td','',fmtDate(h.date)),E('td','',h.scores&&h.scores[j]!=null?h.scores[j].toFixed(2)+' / 5':'未回答'));
+table.append(tr);
+});
+chartArea.append(table);
+}
+sel.addEventListener('change',drawTrend);drawTrend();
+if(d.history&&d.history.length)panel.append(E('p','note','旧版の単項目記録は保持されていますが、新版とは直接比較しません。'));
+
+panel.append(E('h3','sec','結果を共有・保存する'));
+panel.append(sharePanel({
+title:'結果をXで共有する',
+note:'共有文に入るのは、選んだ種類の内容だけです。日記や記録の本文は含まれません。投稿前にプレビューを必ず確認してください。',
+templates:[
+{id:'intro',title:'サイト紹介のみ',desc:'結果の内容を含めません。いちばん安全な共有です。',text:resultShareText('intro',scores,last.date)},
+{id:'names',title:'目立ったテーマ名だけ',desc:'上位3テーマの名前だけを含めます（数値は含めません）。',text:resultShareText('names',scores,last.date)},
+{id:'scores',title:'テーマ名と平均値',desc:'上位3テーマと平均値を含めます。公開範囲に注意してください。',text:resultShareText('scores',scores,last.date)}
+]
+}));
+const row=E('div','btnrow');
+row.append(B('サマリーをコピー','btn',()=>copyText(summaryText(scores,last.date),'結果サマリーをコピーしました。')));
+row.append(B('印刷 / PDF保存','btn ghost',()=>window.print()));
+row.append(B('もう一度チェックする','btn ghost',()=>page(1)));
+panel.append(row);
+}
+
+/* ---------- records ---------- */
+function entryText(e){
+return e.date+' '+e.type+'\n'+e.answers.map(a=>a[0]+'\n'+(a[1]||'（空欄）')).join('\n\n');
+}
+function download(name,content,type){
+const a=E('a');const u=URL.createObjectURL(new Blob([content],{type:type||'text/plain;charset=utf-8'}));
+a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(u),1200);
+}
+function renderRecords(panel,opts){
+if(opts&&opts.justSaved){
+const c=E('div','callout teal');
+c.append(E('p','','「'+opts.justSaved+'」の記録を保存しました。下の一覧で確認できます。'));
+panel.append(c);
+}
+const storageKB=Math.max(1,Math.round(JSON.stringify(d).length/1024));
+const stats=E('div','grid4');
+[['ENTRIES',String(d.entries.length),'日記・観察・技法の記録'],['HISTORY',String(d.v2history.length),'チェックの記録回数'],['DRAFTS',String(Object.keys(d.drafts).length),'保存中の下書き'],['STORAGE','約'+storageKB+' KB','この端末内の保存量の目安']]
+.forEach(s=>{const c=E('div','mini-card');c.append(E('div','k mono',s[0]),E('div','v',s[1]),E('div','d',s[2]));stats.append(c)});
+panel.append(stats);
+const warn=E('div','callout');
+warn.append(E('p','','記録はブラウザ内に保存され、暗号化されません。共有端末では使用に注意してください。機種変更やブラウザのデータ削除に備えて、定期的にJSON書き出しでバックアップしてください。'));
+panel.append(warn);
+
+const tools=E('div','rec-tools');
+const search=E('input');search.type='search';search.placeholder='記録を検索（言葉・種類）';search.setAttribute('aria-label','記録を検索');
+const typeSel=E('select');typeSel.setAttribute('aria-label','種類で絞り込む');
+typeSel.add(new Option('すべての種類',''));
+[...new Set(d.entries.map(e=>e.type))].forEach(t=>typeSel.add(new Option(t,t)));
+tools.append(search,typeSel);panel.append(tools);
+const count=E('p','note','');panel.append(count);
+const list=E('div');panel.append(list);
+
+function draw(){
+const q=search.value.trim().toLowerCase();
+const t=typeSel.value;
+list.replaceChildren();
+const indexed=d.entries.map((e,idx)=>({e,idx})).reverse();
+let shown=0;
+indexed.forEach(({e,idx})=>{
+if(t&&e.type!==t)return;
+if(q&&!entryText(e).toLowerCase().includes(q))return;
+shown++;
+const card=E('article','rec');
+const head=E('button','rec-head');head.type='button';head.setAttribute('aria-expanded','false');
+head.append(chip(e.type,'teal'),E('span','dt',e.date));
+const first=e.answers.find(a=>a[1]&&a[1].trim());
+head.append(E('span','note',first?first[1].slice(0,42)+(first[1].length>42?'…':''):'（本文なし）'));
+head.append(E('span','caret','開く ▼'));
+const bodyEl=E('div','rec-body');bodyEl.style.display='none';
+const dl=E('dl');
+e.answers.forEach(a=>{
+dl.append(E('dt','',a[0]));
+const dd=E('dd',a[1]&&a[1].trim()?'':'empty',a[1]&&a[1].trim()?a[1]:'（空欄）');
+dl.append(dd);
+});
+bodyEl.append(dl);
+const acts=E('div','btnrow');
+acts.append(B('この記録をコピー','btn ghost small',()=>copyText(entryText(e),'記録をコピーしました。')));
+acts.append(B('この記録を削除','btn danger small',()=>{
+if(confirm('この記録（'+e.date+' '+e.type+'）を削除しますか？')){
+d.entries.splice(idx,1);save();toast('記録を削除しました。');page(8,{noFocus:true,keepScroll:true});
+}
+}));
+bodyEl.append(acts);
+head.onclick=()=>{
+const open=bodyEl.style.display!=='none';
+bodyEl.style.display=open?'none':'';
+head.setAttribute('aria-expanded',String(!open));
+head.querySelector('.caret').textContent=open?'開く ▼':'閉じる ▲';
+};
+card.append(head,bodyEl);list.append(card);
+});
+count.textContent=shown+' / '+d.entries.length+'件を表示中（新しい順）';
+if(!shown){
+const es=E('div','empty-state');
+es.append(E('div','big',d.entries.length?'条件に合う記録がありません':'まだ記録がありません'));
+es.append(E('p','',d.entries.length?'検索や絞り込みを変えてみてください。':'感情日記やモード観察を保存すると、ここに表示されます。'));
+if(!d.entries.length){
+const row=E('div','btnrow');row.style.justifyContent='center';
+row.append(B('感情日記を書く','btn primary',()=>page(5)),B('モード観察をする','btn',()=>page(3)));
+es.append(row);
+}
+list.append(es);
+}
+}
+search.addEventListener('input',draw);typeSel.addEventListener('change',draw);draw();
+
+panel.append(E('h3','sec','書き出し・読み込み'));
+panel.append(E('p','note','JSON書き出しは全記録のバックアップです。読み込みでは、現在の記録を置き換えます（読み込む前に現在の記録を書き出すことをおすすめします）。'));
+const ioRow=E('div','btnrow');
+ioRow.append(B('JSON書き出し','btn primary',()=>download('schema-records.json',JSON.stringify(d,null,2),'application/json')));
+ioRow.append(B('テキスト書き出し','btn',()=>{
+const last=latestHistory();
+let txt='SCHEMA LAB 記録\n書き出し日時：'+new Date().toLocaleString('ja-JP')+'\n';
+if(last)txt+='\n'+summaryText(last.scores,last.date)+'\n';
+txt+='\n\n';
+txt+=d.entries.length?d.entries.map(entryText).join('\n\n---\n\n'):'（記録なし）';
+download('schema-records.txt',txt);
+}));
+const fileInput=E('input');fileInput.type='file';fileInput.accept='.json,application/json';fileInput.style.display='none';
+fileInput.setAttribute('aria-label','JSONファイルを読み込む');
+ioRow.append(B('JSON読み込み','btn ghost',()=>fileInput.click()),fileInput);
+panel.append(ioRow);
+const importArea=E('div');panel.append(importArea);
+fileInput.addEventListener('change',()=>{
+const f=fileInput.files&&fileInput.files[0];if(!f)return;
+f.text().then(text=>{
+let obj;
+try{obj=JSON.parse(text)}catch(e){toast('JSONとして読めませんでした。ファイルを確認してください。');return}
+if(!obj||typeof obj!=='object'||Array.isArray(obj)){toast('記録データの形式ではありません。');return}
+const hasKnown=['items','v2history','entries','history'].some(k=>k in obj);
+if(!hasKnown){toast('SCHEMA LABの記録データではないようです。');return}
+if(obj.entries&&!Array.isArray(obj.entries)){toast('記録データの形式が正しくありません。');return}
+if(obj.v2history&&!Array.isArray(obj.v2history)){toast('記録データの形式が正しくありません。');return}
+importArea.replaceChildren();
+const cp=E('div','confirm-panel');
+cp.append(E('h3','','このファイルで現在の記録を置き換えますか？'));
+cp.append(E('p','','ファイル：'+f.name));
+cp.append(E('p','','読み込む内容：記録 '+(Array.isArray(obj.entries)?obj.entries.length:0)+'件、チェック履歴 '+(Array.isArray(obj.v2history)?obj.v2history.length:0)+'回'));
+cp.append(E('p','','現在の内容：記録 '+d.entries.length+'件、チェック履歴 '+d.v2history.length+'回（置き換えると消えます）'));
+const row=E('div','btnrow');
+row.append(B('現在の記録を書き出してから置き換える','btn primary',()=>{
+download('schema-records-backup.json',JSON.stringify(d,null,2),'application/json');
+doImport(obj);
+}));
+row.append(B('そのまま置き換える','btn',()=>doImport(obj)));
+row.append(B('キャンセル','btn ghost',()=>{importArea.replaceChildren();fileInput.value=''}));
+cp.append(row);importArea.append(cp);
+cp.scrollIntoView({behavior:'smooth',block:'center'});
+}).catch(()=>toast('ファイルを読めませんでした。'));
+});
+function doImport(obj){
+d=obj;normItems();
+if(!Array.isArray(d.v2history))d.v2history=[];
+if(!Array.isArray(d.entries))d.entries=[];
+if(!d.drafts||typeof d.drafts!=='object')d.drafts={};
+if(!d.ui||typeof d.ui!=='object')d.ui={};
+if(save()){toast('記録を読み込みました。');page(8,{noFocus:true})}
+}
+
+const danger=E('div','danger-zone');
+danger.append(E('h3','','すべての記録を削除'));
+danger.append(E('p','note','回答・履歴・記録・下書きをすべて消します。この操作は元に戻せません。先にJSON書き出しでバックアップすることをおすすめします。'));
+const drow=E('div','btnrow');
+drow.append(B('全記録を削除する','btn danger',()=>{
+if(confirm('全記録を削除しますか？この操作は元に戻せません。')&&confirm('本当に削除しますか？バックアップは済んでいますか？')){
+localStorage.removeItem('schemaLab');d={};normItems();d.v2history=[];d.entries=[];d.drafts={};d.ui={};
+toast('全記録を削除しました。');page(8,{noFocus:true});
+}
+}));
+danger.append(drow);panel.append(danger);
+}
+
+/* ---------- init ---------- */
+page(0,{noFocus:true});
+</script>
+</body>
+</html>
